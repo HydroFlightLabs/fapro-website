@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowAnalyzer Pro — Spectral Unmixing, Gating, Clustering &amp; Biostatistics for Mac</title>
+  <meta name="description" content="Unmix multi-autofluorescence spectral data, inspect NxN matrices, run FlowSOM, UMAP, and Diffcyt without external R plugins, and fit stats and figures in one local workspace—for Macs with M1+ chips. Free for the scientific community by HydroFlight Labs LLC." />
+
+  <!-- Content Security Policy: blocks inline JS/XSS; allows Cloudflare Turnstile & Apps Script intake -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://flowanalyzer-pro-updates.web.app https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' https://script.google.com;" />
+
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="assets/main.js" defer></script>
+
+  <style>
+    :root {
+      /* High-Value, Low-Saturation Dawn Canvas */
+      --dawn-ivory: #faf6ee;
+      --sky-cerulean: #e5f1f8;
+      --mist-canvas: #eff6f4;
+      --mist-section: #e6f0ee;
+
+      /* Crisp Figure-Ground Surfaces & High-Contrast Optical Navy Ink */
+      --surface-card: #ffffff;
+      --surface-frosted: rgba(255, 255, 255, 0.93);
+      --surface-soft: rgba(255, 255, 255, 0.8);
+      --ink-primary: #0e1e2e;
+      --ink-secondary: #334a5e;
+      --ink-muted: #587084;
+
+      --border-subtle: rgba(14, 30, 46, 0.11);
+      --border-focus: #0b63f6;
+
+      /* Competence & Restoration Anchors */
+      --competence-navy: #163a5f;
+      --highland-teal: #0c7489;
+      --terrace-emerald: #138a52;
+
+      /* Von Restorff Isolated Primary CTA Accent */
+      --cta-cobalt: #0b63f6;
+      --cta-cobalt-hover: #004eeb;
+      --cta-cobalt-glow: rgba(11, 99, 246, 0.26);
+
+      /* Controlled Micro-Accents & 6-Laser Optical Spectrum */
+      --gate-amber: #d95b16;
+      --danger: #b91c1c;
+      --ok-bg: #ecfdf3;
+
+      --laser-355: #7c3aed;
+      --laser-405: #4f46e5;
+      --laser-488: #06b6d4;
+      --laser-561: #65a30d;
+      --laser-640: #e11d48;
+      --laser-808: #881337;
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-card: 16px;
+      --radius-input: 9px;
+      --shadow-elevated: 0 18px 42px -16px rgba(14, 30, 46, 0.12), 0 3px 10px -3px rgba(14, 30, 46, 0.05);
+      --shadow-form: 0 22px 50px -14px rgba(11, 56, 110, 0.16), 0 4px 14px -4px rgba(14, 30, 46, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      background-color: var(--mist-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .terms-box:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sticky Frosted Navigation + Clean Unlabeled 6-Laser Strip */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 253, 251, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(14, 30, 46, 0.18);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover { color: var(--cta-cobalt); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spectrum-strip {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--laser-355) 0%,
+        var(--laser-405) 18%,
+        var(--laser-488) 38%,
+        var(--laser-561) 60%,
+        var(--laser-640) 80%,
+        var(--laser-808) 100%
+      );
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.89rem;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #196ff8 0%, var(--cta-cobalt) 100%);
+      color: #ffffff;
+      border-color: var(--cta-cobalt-hover);
+      box-shadow: 0 8px 20px -4px var(--cta-cobalt-glow);
+    }
+
+    .btn-primary:hover:not(:disabled):not(.is-disabled) {
+      background: linear-gradient(180deg, var(--cta-cobalt) 0%, var(--cta-cobalt-hover) 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(11, 99, 246, 0.36);
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      border-color: rgba(14, 30, 46, 0.16);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--competence-navy);
+      background: #f8fbfd;
+    }
+
+    .btn-success {
+      background: linear-gradient(180deg, #179b5c 0%, var(--terrace-emerald) 100%);
+      color: #ffffff;
+      border-color: #0e7042;
+      box-shadow: 0 8px 22px -4px rgba(19, 138, 82, 0.32);
+    }
+
+    .btn-success:hover:not(.is-disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled, .btn.is-disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-sm { padding: 7px 15px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-large { padding: 13px 22px; font-size: 0.92rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 46px 0 70px;
+      background: linear-gradient(
+        168deg,
+        var(--dawn-ivory) 0%,
+        #eef6fb 38%,
+        var(--sky-cerulean) 70%,
+        var(--mist-canvas) 100%
+      );
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .highland-backdrop {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 340px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-three-col {
+      display: grid;
+      grid-template-columns: 1.04fr 0.99fr 0.97fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .hero-copy { padding-top: 8px; }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--competence-navy);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(22, 58, 95, 0.16);
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(14, 30, 46, 0.04);
+    }
+
+    .trust-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terrace-emerald);
+      box-shadow: 0 0 0 3px rgba(19, 138, 82, 0.18);
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.1rem, 3.2vw, 3.05rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-copy h1 em {
+      font-style: italic;
+      color: var(--highland-teal);
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+      max-width: 485px;
+    }
+
+    .pain-relief-list {
+      list-style: none;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+    }
+
+    .pain-relief-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .pain-relief-list li::before {
+      content: "✓";
+      color: var(--terrace-emerald);
+      font-weight: 700;
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 14px;
+      padding: 14px 16px;
+      background: var(--surface-soft);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      outline: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+      line-height: 1.42;
+    }
+
+    .hero-specs strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+      display: block;
+    }
+
+    /* Frosted Display Cards */
+    .fluent-card {
+      background: var(--surface-frosted);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .visual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .plot-card { padding: 16px 16px 14px; }
+
+    .plot-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .plot-card-head strong { color: var(--ink-primary); }
+    .plot-svg { width: 100%; height: auto; display: block; }
+
+    .spectra-card { padding: 13px 16px 11px; }
+
+    .spectra-caption {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 5px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Right Column: Focal Registration Card */
+    .register-card {
+      background: var(--surface-card);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(11, 99, 246, 0.22);
+      box-shadow: var(--shadow-form);
+      padding: 20px 22px 18px;
+    }
+
+    .register-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .register-card-header h2 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .free-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--terrace-emerald);
+      background: var(--ok-bg);
+      border: 1px solid rgba(19, 138, 82, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .trust-microcopy {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .form-group { margin-bottom: 11px; }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .req { color: var(--gate-amber); }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 8px 11px;
+      background: #f9fbfc;
+      border: 1px solid rgba(14, 30, 46, 0.18);
+      border-radius: var(--radius-input);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .form-input:focus, .form-select:focus {
+      background: #ffffff;
+      border-color: var(--cta-cobalt);
+      box-shadow: 0 0 0 3px rgba(11, 99, 246, 0.14);
+      outline: none;
+    }
+
+    .field-hint {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .terms-box {
+      background: #f4f8f9;
+      border: 1px solid rgba(14, 30, 46, 0.12);
+      border-radius: var(--radius-input);
+      padding: 9px 11px;
+      max-height: 88px;
+      overflow-y: auto;
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      margin-bottom: 8px;
+    }
+
+    .terms-box h4 {
+      font-size: 0.73rem;
+      color: var(--ink-primary);
+      margin: 7px 0 2px;
+    }
+
+    .terms-box h4:first-child { margin-top: 0; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 2px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--cta-cobalt);
+      flex-shrink: 0;
+    }
+
+    .captcha-wrap {
+      margin: 10px 0;
+      min-height: 65px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gate-actions .btn {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+    }
+
+    .form-status {
+      font-size: 0.76rem;
+      min-height: 16px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    .form-status.error { color: var(--danger); font-weight: 500; }
+    .form-status.success {
+      color: var(--terrace-emerald);
+      background: var(--ok-bg);
+      border: 1px solid rgba(19, 138, 82, 0.25);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Below-the-Fold Sections */
+    .content-section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .content-section.alt-bg {
+      background: linear-gradient(180deg, var(--mist-section) 0%, var(--mist-canvas) 100%);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 40px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--highland-teal);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 2.8vw, 2.42rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+      color: var(--ink-primary);
+    }
+
+    .section-head p {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+    }
+
+    /* Workflow Comparison Cards */
+    .compare-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .compare-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--competence-navy);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .compare-card h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.24rem;
+      margin-bottom: 12px;
+    }
+
+    .compare-before {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .compare-after {
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      flex-grow: 1;
+    }
+
+    .offline-sanctuary {
+      margin-top: 24px;
+      background: linear-gradient(125deg, #ffffff 0%, #f2f9f6 100%);
+      border: 1px solid rgba(19, 138, 82, 0.22);
+      border-radius: var(--radius-card);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .offline-sanctuary h3 {
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .offline-sanctuary p {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      max-width: 820px;
+    }
+
+    .offline-pill {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--terrace-emerald);
+      background: var(--ok-bg);
+      border: 1px solid rgba(19, 138, 82, 0.2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .protocol-strip {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .protocol-step {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+    }
+
+    .protocol-step span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--cta-cobalt);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .protocol-step strong {
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 0.92rem;
+    }
+
+    /* 6-Laser Audited Capabilities Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .spec-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .spec-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .laser-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .laser-tag::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--laser-color);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--laser-color) 18%, transparent);
+    }
+
+    .spec-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .spec-card p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    .numbers-bar {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+    }
+
+    .num-cell {
+      padding: 20px 24px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .num-cell:last-child { border-right: none; }
+
+    .num-cell strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--competence-navy);
+      margin-bottom: 3px;
+    }
+
+    .num-cell span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* HydroFlight Labs LLC Section */
+    .hydroflight-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hydroflight-copy h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 2.7vw, 2.35rem);
+      line-height: 1.16;
+      margin-bottom: 14px;
+    }
+
+    .hydroflight-copy p {
+      color: var(--ink-secondary);
+      font-size: 0.97rem;
+      margin-bottom: 14px;
+    }
+
+    .donation-panel {
+      background: linear-gradient(145deg, #ffffff 0%, var(--dawn-ivory) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .donation-panel h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.24rem;
+      margin-bottom: 8px;
+    }
+
+    .donation-panel p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 34px 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: var(--mist-canvas);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--cta-cobalt); }
+
+    @media (max-width: 1120px) {
+      .hero-three-col { grid-template-columns: 1fr 1fr; }
+      .register-card { grid-column: 1 / -1; }
+      .compare-cards, .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .hydroflight-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .hero-three-col, .compare-cards, .protocol-strip, .spec-grid { grid-template-columns: 1fr; }
+      .numbers-bar { grid-template-columns: repeat(2, 1fr); }
+      .num-cell:nth-child(2) { border-right: none; }
+      .num-cell:nth-child(1), .num-cell:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation + Unlabeled 6-Laser Rainbow Strip -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/icon.png" alt="FlowAnalyzer Pro Icon" />
+        <div>
+          <span class="brand-title">FlowAnalyzer Pro</span>
+          <span class="brand-sub">HydroFlight Labs LLC</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#workflow">Why One Workspace</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#hydroflight">HydroFlight Labs</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="https://donate.stripe.com/5kQ4gz1bSfn6aiL0tf83C00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          Donate
+        </a>
+        <a href="#reg-name" class="btn btn-primary btn-sm">
+          Get Free DMG
+        </a>
+      </div>
+    </div>
+    <div class="spectrum-strip" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <svg class="highland-backdrop" viewBox="0 0 1440 340" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="ridgeFar" x1="720" y1="30" x2="720" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6BA7C9" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#D7EBF2" stop-opacity="0.04"/>
+          </linearGradient>
+          <linearGradient id="ridgeMid" x1="720" y1="90" x2="720" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E7F78" stop-opacity="0.17"/>
+            <stop offset="100%" stop-color="#E5F1EE" stop-opacity="0.08"/>
+          </linearGradient>
+          <linearGradient id="ridgeNear" x1="380" y1="140" x2="1120" y2="340" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6BB32B" stop-opacity="0.18"/>
+            <stop offset="55%" stop-color="#157F54" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#EFF6F4" stop-opacity="0.96"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 124 C220 72, 430 140, 670 100 C920 58, 1180 116, 1440 78 L1440 340 L0 340 Z" fill="url(#ridgeFar)"/>
+        <path d="M0 186 C280 130, 520 206, 820 148 C1060 102, 1270 158, 1440 138 L1440 340 L0 340 Z" fill="url(#ridgeMid)"/>
+        <path d="M0 244 C240 196, 490 264, 790 200 C1040 148, 1260 212, 1440 190 L1440 340 L0 340 Z" fill="url(#ridgeNear)"/>
+        <g stroke="#1B754E" stroke-opacity="0.13" stroke-width="1.15">
+          <path d="M0 263 C245 215, 495 280, 795 218 C1045 166, 1262 228, 1440 208"/>
+          <path d="M0 282 C250 235, 500 298, 800 236 C1050 186, 1265 246, 1440 226"/>
+          <path d="M0 302 C255 256, 505 316, 805 256 C1055 206, 1268 265, 1440 246"/>
+        </g>
+      </svg>
+
+      <div class="container hero-three-col">
+        <!-- Column 1: Cytometrist-Focused Pitch + Plain-English Mac & RAM Requirements -->
+        <div class="hero-copy">
+          <div class="trust-pill">
+            <span class="dot" aria-hidden="true"></span>
+            <span>No Dongles · No Broken R Plugins · Free for Science</span>
+          </div>
+
+          <h1>
+            Unmix, gate, cluster, and run stats—<em>without the Friday-night CSV relay.</em>
+          </h1>
+
+          <p class="hero-lead">
+            Built for cytometrists tired of walking back to an acquisition workstation just to fix multi-autofluorescence unmixing, fighting broken R or Java plugins for FlowSOM and UMAP, or rebuilding 30 statistical tables when Reviewer 2 asks to nudge an upstream singlet gate.
+          </p>
+
+          <ul class="pain-relief-list">
+            <li>Inspect NxN matrices, single-stain QC, and multi-AF spectral unmixing locally</li>
+            <li>Compiled C++ UMAP, FlowSOM, Diffcyt, edgeR, and Milo—no external R setup</li>
+            <li>Patient and experimental <code>.fcs</code> files remain offline on your local disk</li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#reg-name" class="btn btn-primary btn-large">
+              Register for Free Installer (.dmg)
+            </a>
+            <a href="https://donate.stripe.com/5kQ4gz1bSfn6aiL0tf83C00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-large">
+              Support via Donation
+            </a>
+          </div>
+
+          <div class="hero-specs" aria-label="Mac compatibility and memory recommendations">
+            <div>
+              <strong>Compatible Macs</strong>
+              Mac M1+ chips (macOS <span id="minimum-macos">26.5</span>+)
+            </div>
+            <div>
+              <strong>Recommended RAM</strong>
+              8 GB min · 16 GB+ for 30+ color spectral
+            </div>
+            <div>
+              <strong>Current Installer</strong>
+              v<span id="hero-version-tag">1.0.9</span> (<span id="hero-filesize">DMG</span>)
+            </div>
+            <div>
+              <strong>Data &amp; IRB Privacy</strong>
+              Offline local files (.fcs / .fapw)
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Zero-Aligned Bivariate Plot (Marker 1 x Marker 2) + 6-Laser Spectral Strip -->
+        <div class="visual-stack" aria-label="Illustrative biexponential cytometry contour plot and 6-laser spectral profile">
+          <div class="fluent-card plot-card">
+            <div class="plot-card-head">
+              <span><strong>Live Singlets</strong> · Biexponential</span>
+              <span>NxN Verified · 2.5×10⁵ events</span>
+            </div>
+
+            <svg class="plot-svg" viewBox="0 0 430 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biexponential contour plot of Marker 1 versus Marker 2 with double-negative population centered at zero">
+              <rect x="54" y="14" width="356" height="242" rx="4" fill="#FFFFFF" stroke="#B6C8D1" stroke-width="1.15"/>
+
+              <g stroke="#EBF1F4" stroke-width="1">
+                <line x1="88" y1="14" x2="88" y2="256"/>
+                <line x1="132" y1="14" x2="132" y2="256"/>
+                <line x1="214" y1="14" x2="214" y2="256"/>
+                <line x1="298" y1="14" x2="298" y2="256"/>
+                <line x1="378" y1="14" x2="378" y2="256"/>
+
+                <line x1="54" y1="38" x2="410" y2="38"/>
+                <line x1="54" y1="94" x2="410" y2="94"/>
+                <line x1="54" y1="152" x2="410" y2="152"/>
+                <line x1="54" y1="206" x2="410" y2="206"/>
+                <line x1="54" y1="238" x2="410" y2="238"/>
+              </g>
+
+              <g stroke="#476278" stroke-width="1" stroke-opacity="0.72">
+                <line x1="184" y1="14" x2="184" y2="256"/>
+                <line x1="54" y1="164" x2="410" y2="164"/>
+              </g>
+
+              <!-- Q4: Double-Negative Population Centered at (0, 0) -> (132, 206) -->
+              <g>
+                <ellipse cx="132" cy="206" rx="34" ry="28" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-opacity="0.34" stroke-width="1.1"/>
+                <ellipse cx="132" cy="206" rx="24" ry="19" fill="#0284C7" fill-opacity="0.14" stroke="#0891B2" stroke-opacity="0.6" stroke-width="1.2"/>
+                <ellipse cx="132" cy="206" rx="14" ry="11" fill="#06B6D4" fill-opacity="0.28" stroke="#0D9488" stroke-width="1.2"/>
+                <ellipse cx="132" cy="206" rx="6.5" ry="5" fill="#10B981" fill-opacity="0.58" stroke="#059669" stroke-width="1.1"/>
+              </g>
+
+              <!-- Q1: Marker 2 Single-Positive Aligned on Marker 1 = 0 -> (132, 94) -->
+              <g>
+                <ellipse cx="132" cy="94" rx="30" ry="24" fill="#0284C7" fill-opacity="0.07" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1.1"/>
+                <ellipse cx="132" cy="94" rx="20" ry="15.5" fill="#10B981" fill-opacity="0.17" stroke="#0D9488" stroke-opacity="0.65" stroke-width="1.2"/>
+                <ellipse cx="132" cy="94" rx="11" ry="8.5" fill="#84CC16" fill-opacity="0.35" stroke="#65A30D" stroke-width="1.2"/>
+                <ellipse cx="132" cy="94" rx="5" ry="3.8" fill="#F59E0B" fill-opacity="0.75"/>
+              </g>
+
+              <!-- Q3: Marker 1 Single-Positive Aligned on Marker 2 = 0 -> (304, 206) -->
+              <g>
+                <ellipse cx="304" cy="206" rx="30" ry="25" fill="#0284C7" fill-opacity="0.07" stroke="#0284C7" stroke-opacity="0.32" stroke-width="1.1"/>
+                <ellipse cx="304" cy="206" rx="19" ry="16" fill="#10B981" fill-opacity="0.17" stroke="#0D9488" stroke-opacity="0.65" stroke-width="1.2"/>
+                <ellipse cx="304" cy="206" rx="10" ry="8.5" fill="#84CC16" fill-opacity="0.35" stroke="#65A30D" stroke-width="1.2"/>
+                <ellipse cx="304" cy="206" rx="4.5" ry="3.8" fill="#F59E0B" fill-opacity="0.75"/>
+              </g>
+
+              <!-- Q2: Gated Double-Positive Population -> (286, 102) -->
+              <g>
+                <ellipse cx="286" cy="102" rx="42" ry="28" fill="#0284C7" fill-opacity="0.08" stroke="#0284C7" stroke-opacity="0.35" stroke-width="1.1" transform="rotate(-24 286 102)"/>
+                <ellipse cx="286" cy="102" rx="30" ry="19" fill="#10B981" fill-opacity="0.18" stroke="#0D9488" stroke-opacity="0.65" stroke-width="1.2" transform="rotate(-24 286 102)"/>
+                <ellipse cx="286" cy="102" rx="19" ry="11.5" fill="#84CC16" fill-opacity="0.34" stroke="#65A30D" stroke-width="1.3" transform="rotate(-24 286 102)"/>
+                <ellipse cx="286" cy="102" rx="10" ry="6" fill="#F59E0B" fill-opacity="0.54" stroke="#D97706" stroke-width="1.2" transform="rotate(-24 286 102)"/>
+                <ellipse cx="286" cy="102" rx="4.5" ry="2.6" fill="#EA580C" transform="rotate(-24 286 102)"/>
+              </g>
+
+              <g fill="#0284C7" fill-opacity="0.35">
+                <circle cx="96" cy="218" r="1.3"/><circle cx="104" cy="182" r="1.2"/><circle cx="158" cy="226" r="1.3"/>
+                <circle cx="166" cy="192" r="1.2"/><circle cx="116" cy="236" r="1.3"/><circle cx="147" cy="176" r="1.2"/>
+                <circle cx="108" cy="108" r="1.2"/><circle cx="155" cy="76" r="1.2"/><circle cx="122" cy="66" r="1.2"/>
+                <circle cx="272" cy="216" r="1.2"/><circle cx="332" cy="194" r="1.2"/><circle cx="318" cy="232" r="1.2"/>
+                <circle cx="246" cy="120" r="1.3"/><circle cx="322" cy="78" r="1.3"/><circle cx="302" cy="128" r="1.2"/>
+                <circle cx="268" cy="80" r="1.2"/><circle cx="334" cy="102" r="1.2"/>
+              </g>
+
+              <!-- Hexagonal Polygon Gate -->
+              <polygon points="228,112 252,72 316,56 346,92 320,136 254,144" fill="#D95B16" fill-opacity="0.05" stroke="#D95B16" stroke-width="1.8"/>
+              <g fill="#FFFFFF" stroke="#D95B16" stroke-width="1.6">
+                <circle cx="228" cy="112" r="3.2"/>
+                <circle cx="252" cy="72" r="3.2"/>
+                <circle cx="316" cy="56" r="3.2"/>
+                <circle cx="346" cy="92" r="3.2"/>
+                <circle cx="320" cy="136" r="3.2"/>
+                <circle cx="254" cy="144" r="3.2"/>
+              </g>
+
+              <text x="236" y="46" fill="#B8470B" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">Gated Pop · 64.2%</text>
+
+              <g fill="#334A5E" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="500">
+                <text x="62" y="28">Q1</text>
+                <text x="388" y="28">Q2</text>
+                <text x="62" y="248">Q4</text>
+                <text x="388" y="248">Q3</text>
+              </g>
+
+              <g stroke="#476278" stroke-width="1">
+                <line x1="88" y1="256" x2="88" y2="261"/>
+                <line x1="132" y1="256" x2="132" y2="262"/>
+                <line x1="214" y1="256" x2="214" y2="261"/>
+                <line x1="298" y1="256" x2="298" y2="261"/>
+                <line x1="378" y1="256" x2="378" y2="261"/>
+
+                <line x1="49" y1="238" x2="54" y2="238"/>
+                <line x1="48" y1="206" x2="54" y2="206"/>
+                <line x1="49" y1="152" x2="54" y2="152"/>
+                <line x1="49" y1="94" x2="54" y2="94"/>
+                <line x1="49" y1="38" x2="54" y2="38"/>
+              </g>
+
+              <g fill="#334A5E" font-family="IBM Plex Mono, monospace" font-size="9">
+                <text x="77" y="273">-10²</text>
+                <text x="129" y="273" font-weight="600">0</text>
+                <text x="206" y="273">10³</text>
+                <text x="290" y="273">10⁴</text>
+                <text x="370" y="273">10⁵</text>
+
+                <text x="24" y="241">-10²</text>
+                <text x="39" y="209" font-weight="600">0</text>
+                <text x="29" y="155">10³</text>
+                <text x="29" y="97">10⁴</text>
+                <text x="29" y="41">10⁵</text>
+              </g>
+
+              <text x="232" y="292" text-anchor="middle" fill="#0E1E2E" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Marker 1</text>
+              <text x="14" y="135" text-anchor="middle" fill="#0E1E2E" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" transform="rotate(-90 14 135)">Marker 2</text>
+            </svg>
+          </div>
+
+          <!-- 6-Laser Spectral Ridgeline Card -->
+          <div class="fluent-card spectra-card">
+            <svg class="plot-svg" viewBox="0 0 430 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6-laser spectral emission curves from 355 nm UV to 808 nm IR">
+              <g stroke="#E6EEF2" stroke-width="1">
+                <line x1="16" y1="14" x2="414" y2="14"/>
+                <line x1="16" y1="36" x2="414" y2="36"/>
+                <line x1="16" y1="58" x2="414" y2="58"/>
+              </g>
+              <path d="M16 58 C34 58, 42 14, 54 14 C66 14, 76 55, 108 58" fill="#7C3AED" fill-opacity="0.14" stroke="#7C3AED" stroke-width="1.7"/>
+              <path d="M64 58 C84 58, 95 16, 108 16 C121 16, 134 54, 168 58" fill="#4F46E5" fill-opacity="0.14" stroke="#4F46E5" stroke-width="1.7"/>
+              <path d="M138 58 C160 58, 172 15, 186 15 C200 15, 214 54, 248 58" fill="#06B6D4" fill-opacity="0.15" stroke="#06B6D4" stroke-width="1.7"/>
+              <path d="M210 58 C232 58, 242 17, 256 17 C270 17, 284 54, 316 58" fill="#65A30D" fill-opacity="0.15" stroke="#65A30D" stroke-width="1.7"/>
+              <path d="M278 58 C296 58, 306 16, 318 16 C330 16, 344 54, 376 58" fill="#E11D48" fill-opacity="0.14" stroke="#E11D48" stroke-width="1.7"/>
+              <path d="M336 58 C356 58, 368 25, 382 25 C396 25, 404 54, 414 58" fill="#881337" fill-opacity="0.14" stroke="#881337" stroke-width="1.7"/>
+              <line x1="16" y1="58" x2="414" y2="58" stroke="#B6C8D1" stroke-width="1.1"/>
+            </svg>
+            <div class="spectra-caption">355 UV · 405 V · 488 B · 561 YG · 640 R · 808 IR</div>
+          </div>
+        </div>
+
+        <!-- Column 3: Focal Registration & Gated DMG Card -->
+        <div class="register-card" id="register">
+          <div class="register-card-header">
+            <h2>Register &amp; Unlock DMG</h2>
+            <span class="free-pill">$0 · 1-Yr License</span>
+          </div>
+          <p class="trust-microcopy">No USB dongle · No payment card · Offline local FCS analysis</p>
+
+          <form id="registration-form" data-endpoint="https://script.google.com/macros/s/AKfycbxJSckRBfjoVlEFSQCNeOWaR8NJbWLX-l01IZSvzIOT-FDzaPRPATKwc2Eho1iIgLd2/exec" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Full Name <span class="req">*</span></label>
+              <input class="form-input" type="text" id="reg-name" name="fullName" required maxlength="120" autocomplete="name" placeholder="Dr. Maya Lin" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Institutional or Work Email <span class="req">*</span></label>
+              <input class="form-input" type="email" id="reg-email" name="email" required maxlength="254" autocomplete="email" placeholder="mlin@institute.org" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-org">Organization / Lab <span class="req">*</span></label>
+              <input class="form-input" type="text" id="reg-org" name="organization" required maxlength="160" autocomplete="organization" placeholder="UCSF — Dept. of Immunology" />
+              <p class="field-hint">Use this exact spelling again when creating your in-app account.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-role">Primary Role <span class="req">*</span></label>
+              <select class="form-select" id="reg-role" name="role" required>
+                <option value="">Select your role…</option>
+                <option value="Academic / Non-Profit Researcher">Academic / Non-Profit Researcher</option>
+                <option value="Student / Postdoctoral Fellow">Student / Postdoctoral Fellow</option>
+                <option value="Flow Cytometry Core Facility">Flow Cytometry Core Facility</option>
+                <option value="Biotech / Pharma R&D">Biotech / Pharma R&amp;D</option>
+                <option value="Bioinformatics / Computational Biologist">Bioinformatics / Computational Biologist</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Software Developer / Engineer">Software Developer / Engineer</option>
+                <option value="Independent Scientist / Other">Independent Scientist / Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">Community License &amp; RUO Terms <span class="req">*</span></span>
+              <div class="terms-box" tabindex="0" aria-label="FlowAnalyzer Pro Community License Terms">
+                <h4>1. Revocable 1-Year Community License</h4>
+                <p>HydroFlight Labs LLC grants approved registrants a non-exclusive, non-transferable, revocable one-year license to use FlowAnalyzer Pro for scientific research and educational analysis. Licenses bind to your approved email and exact organization and may be renewed annually.</p>
+                <h4>2. Research Use Only (Not for Clinical Diagnostics)</h4>
+                <p>FlowAnalyzer Pro is supplied strictly for <strong>Research Use Only (RUO)</strong> and is not cleared or approved for clinical, diagnostic (IVD), or patient-management use.</p>
+                <h4>3. Acceptable Use &amp; Revocation</h4>
+                <p>You agree not to redistribute the installer, share credentials, misrepresent affiliation, reverse-engineer, or bypass entitlement checks. HydroFlight Labs LLC may suspend or revoke access at any time for misuse; revocation locks analysis tools without deleting local workspace files.</p>
+                <h4>4. Local Data Stewardship &amp; Warranty Disclaimer</h4>
+                <p>Experimental files remain local on your Mac; you are responsible for backups, data governance, and independent scientific verification. PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND; HYDROFLIGHT LABS LLC SHALL NOT BE LIABLE FOR ANY DAMAGES OR DATA LOSS.</p>
+              </div>
+
+              <label class="checkbox-row" for="reg-terms">
+                <input type="checkbox" id="reg-terms" name="acceptedTerms" required />
+                <span>I agree to the Research-Use-Only Community License Terms, including annual renewal and revocation for misuse.</span>
+              </label>
+            </div>
+
+            <div class="captcha-wrap">
+              <div class="cf-turnstile"
+                   data-sitekey="0x4AAAAAAHAwp8dWp6iPmmmY"
+                   data-theme="light"
+                   data-callback="onTurnstileSuccess"
+                   data-expired-callback="onTurnstileExpired"
+                   data-error-callback="onTurnstileError"></div>
+            </div>
+
+            <div class="gate-actions">
+              <button type="submit" id="submit-reg-btn" class="btn btn-primary" disabled>
+                Complete Form &amp; CAPTCHA to Unlock DMG
+              </button>
+
+              <a href="#" id="dmg-download-link" class="btn btn-success is-disabled" aria-disabled="true" tabindex="-1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download FlowAnalyzer Pro (.dmg)</span>
+              </a>
+
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Unified Workflow -->
+    <section id="workflow" class="content-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 · Unbroken Single-Cell Provenance</span>
+          <h2>When Reviewer 2 asks to move an upstream gate, your stats and figures update in place.</h2>
+          <p>
+            In a conventional workflow, nudging one live/singlet boundary or swapping an autofluorescence control means re-exporting dozens of CSVs and rebuilding statistical tables by hand. FlowAnalyzer Pro keeps raw events, models, and layouts connected inside one reactive workspace.
+          </p>
+        </div>
+
+        <div class="compare-cards">
+          <article class="compare-card">
+            <span class="compare-label">vs. Standalone Gating &amp; Acquisition Software</span>
+            <h3>Transparent Unmixing &amp; Live Gates</h3>
+            <p class="compare-before">
+              <strong>The daily headache:</strong> Walking back to an acquisition workstation to fix below-zero spectral streaking, waiting on laggy plots, or exporting flat CSVs that lose lineage the moment a gate moves.
+            </p>
+            <p class="compare-after">
+              <strong>In FlowAnalyzer Pro:</strong> Re-unmix raw spectral files on your Mac with multi-population autofluorescence extraction, inspect NxN overlays and single-stain QC, and keep every downstream table and cluster live-linked.
+            </p>
+          </article>
+
+          <article class="compare-card">
+            <span class="compare-label">vs. Standalone Biostatistics Packages</span>
+            <h3>Biostatistics Without Copy-Paste</h3>
+            <p class="compare-before">
+              <strong>The daily headache:</strong> Exporting % parent, count, and MFI columns to CSV, transposing donor rows in spreadsheets, and hoping nobody misaligns a treatment group.
+            </p>
+            <p class="compare-after">
+              <strong>In FlowAnalyzer Pro:</strong> Run paired/unpaired tests, ordinary/Welch/repeated-measures ANOVA, Holm–Šídák/BH corrections, 4PL/5PL dose-response curves (EC50, IC50, SolveDose, AUC), and mixed-effects models directly on gated tables.
+            </p>
+          </article>
+
+          <article class="compare-card">
+            <span class="compare-label">vs. Standalone Visualization &amp; Scripting Suites</span>
+            <h3>Discovery &amp; Plates Without Package Hell</h3>
+            <p class="compare-before">
+              <strong>The daily headache:</strong> Wrestling with broken external R or Java plugin dependencies just to run FlowSOM or UMAP, or rebuilding plate metadata joins in a separate visualization suite.
+            </p>
+            <p class="compare-after">
+              <strong>In FlowAnalyzer Pro:</strong> Run compiled C++ UMAP, FlowSOM, Diffcyt, edgeR, and Milo out of the box, alongside 23 interactive chart kinds, linked lasso brushing, and 96/384/1536-well plate heatmaps.
+            </p>
+          </article>
+        </div>
+
+        <div class="offline-sanctuary">
+          <div>
+            <h3>Built for IRB Peace of Mind &amp; Offline Work</h3>
+            <p>
+              No uploading clinical or proprietary <code>.fcs</code> files to third-party clouds, and no getting locked out of your workspace on a flight or behind an institutional firewall. Your data stays on your local drive, while license checks cache securely in macOS Keychain for up to 24 hours offline.
+            </p>
+          </div>
+          <span class="offline-pill">Local .FCS &amp; .FAPW</span>
+        </div>
+
+        <div class="protocol-strip" aria-label="Three-step installation and activation guide">
+          <div class="protocol-step">
+            <span>Step 01</span>
+            <strong>Register &amp; Download DMG</strong>
+            Submit the form above to unlock the installer for Mac M1+ chips (macOS <span id="install-minimum-macos">26.5</span>+; 8 GB RAM min, 16 GB+ recommended).
+          </div>
+          <div class="protocol-step">
+            <span>Step 02</span>
+            <strong>Drag to Applications &amp; Sign Up</strong>
+            Move FlowAnalyzer Pro into <code>Applications</code> and choose <strong>Create Account</strong> using the exact Email and Organization entered above.
+          </div>
+          <div class="protocol-step">
+            <span>Step 03</span>
+            <strong>Approval &amp; Yearly Access</strong>
+            Once HydroFlight Labs approves your 1-year community record, click <strong>Check Subscription</strong> in-app to unlock analysis.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 6-Laser Audited Capabilities (355, 405, 488, 561, 640, 808 nm) -->
+    <section id="capabilities" class="content-section alt-bg">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 · Mathematical Transparency, Zero External Plugins</span>
+          <h2>Every algorithm compiled directly into the desktop binary.</h2>
+          <p>
+            No fragile R, Python, or Java bridges to install, troubleshoot, or break after an OS update.
+          </p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-355);">355 nm UV · Core Cytometry</span>
+              <span>Compiled C++</span>
+            </div>
+            <h3>Gating, Learning &amp; Acquisition QC</h3>
+            <p>Six gate geometries, Boolean expressions, Gating-ML exchange, derived channels, hierarchy backgating, reference-guided gate-shape learning, population auto-naming, combinatorial phenotyping, concatenation, analytical downsampling, and reviewed FlowAI + PeacoQC trace filtering.</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-405);">405 nm V · Spillover &amp; Spectra</span>
+              <span>SVD / LAPACK</span>
+            </div>
+            <h3>Compensation &amp; Spectral Unmixing</h3>
+            <p>Median-difference, Huber robust regression, and AutoSpill alongside OLS, WLS, and Poisson/Hybrid Poisson spectral unmixing, weight optimization, multi-population autofluorescence subtraction, single-stain control QC, NxN grading/manual tuning, and matrix run comparisons.</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-488);">488 nm B · High-Dimensional</span>
+              <span>HNSW / SIMD</span>
+            </div>
+            <h3>Embeddings, FlowSOM &amp; Trajectories</h3>
+            <p>PCA, Barnes-Hut and FFT t-SNE/opt-SNE, UMAP, PaCMAP/LocalMAP, ForceAtlas2 layouts, FlowSOM consensus metaclustering (MST, star charts, heatmaps, auto-naming, and 1-click gate materialization), Leiden/Louvain PAGA graphs, Slingshot splines, and Wishbone/Destiny diffusion maps.</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-561);">561 nm YG · Stats &amp; Kinetics</span>
+              <span>Nonlinear &amp; GLMM</span>
+            </div>
+            <h3>Biostatistics, 4PL/5PL &amp; Cell Cycle</h3>
+            <p>18 population statistics, t-tests, Mann–Whitney, Wilcoxon, ANOVA variants, Kruskal–Wallis, Friedman, Holm–Šídák/BH corrections, 4PL/5PL dose-response functions, mixed-effects models, 256-bin EM dye-dilution proliferation, and univariate (Dean–Jett–Fox, Watson, RepliFlow) + bivariate cell cycle.</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-640);">640 nm R · Panels, Plates &amp; Figures</span>
+              <span>Vector &amp; 1200 DPI</span>
+            </div>
+            <h3>Titrations, Spectra, Screening &amp; Layouts</h3>
+            <p>121 OMIP panels, guided antibody titration (Michaelis–Menten stain-index fit with reviewed gates), panel design wizard, 2,563 fluorophore spectra, 96/384/1536-well plate heatmaps with CSV metadata merge previews, sample-aware batch layouts, 1200-DPI plot PNGs, and tiled PDF printing.</p>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-808);">808 nm IR · Cohort Discovery</span>
+              <span>C++ (-O3)</span>
+            </div>
+            <h3>Differential Abundance &amp; State</h3>
+            <p>Compiled C++ cohort testing without external scripts: TMM-normalized negative-binomial GLM likelihood-ratio testing (edgeR-style), Diffcyt-FlowSOM with limma empirical-Bayes state tests and consensus seed alignment, and Milo kNN neighborhood testing with spatial FDR.</p>
+          </article>
+        </div>
+
+        <div class="numbers-bar">
+          <div class="num-cell">
+            <strong>23</strong>
+            <span>Interactive Chart &amp; Table Kinds (35 Presets)</span>
+          </div>
+          <div class="num-cell">
+            <strong>2,563</strong>
+            <span>Bundled Fluorophore &amp; Dye Spectra</span>
+          </div>
+          <div class="num-cell">
+            <strong>121</strong>
+            <span>Curated OMIP Panel References</span>
+          </div>
+          <div class="num-cell">
+            <strong>162</strong>
+            <span>Instrument Optical Configurations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: HydroFlight Labs LLC -->
+    <section id="hydroflight" class="content-section" style="border-bottom: none;">
+      <div class="container hydroflight-grid">
+        <div class="hydroflight-copy">
+          <span class="section-kicker">03 · Behind the Project</span>
+          <h2>HydroFlight Labs LLC</h2>
+          <p>
+            HydroFlight Labs is an independent research services company focused on clearing the everyday obstacles that sit between a biological sample and trustworthy, decision-ready data.
+          </p>
+          <p>
+            Part of that friction happens after acquisition—inside rationed dongle licenses, broken plugin chains, and fragile spreadsheet handoffs—which is why we built FlowAnalyzer Pro and opened it freely to the scientific community. The rest happens earlier in an experiment’s life, where accessing high-parameter cytometry still follows rigid logistical assumptions. We are quietly building service models that don’t exist yet so researchers can spend less energy coordinating infrastructure and more time doing science.
+          </p>
+        </div>
+
+        <div class="donation-panel">
+          <h3>Community-Supported Research Tools</h3>
+          <p>
+            Rigorous cytometry analysis shouldn’t be rationed to one shared workstation down the hall. FlowAnalyzer Pro is free for researchers; optional donations help fund ongoing maintenance, release signing, and validation.
+          </p>
+          <a href="https://donate.stripe.com/5kQ4gz1bSfn6aiL0tf83C00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            Make an Optional Donation →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 HydroFlight Labs LLC. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#register">Register &amp; Terms</a></li>
+        <li><a href="mailto:info@hydroflightlabs.com">info@hydroflightlabs.com</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
