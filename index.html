@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FlowAnalyzer Pro — Spectral Unmixing, Gating, Clustering &amp; Biostatistics for Mac</title>
-  <meta name="description" content="Unmix multi-autofluorescence spectral data, inspect NxN matrices, run FlowSOM, UMAP, and Diffcyt without external R plugins, and fit stats and figures in one local workspace—for Macs with M1+ chips. Free for the scientific community by HydroFlight Labs LLC." />
+  <title>FlowAnalyzer Pro — More Science. Less Software. | Integrated Cytometry &amp; Scientific Analysis for Mac</title>
+  <meta name="description" content="FlowAnalyzer Pro by HydroFlight Labs is an integrated, locally run macOS platform bringing flow cytometry analysis, computational biology, interactive data visualization, and statistical exploration together in one environment for Macs with M1+ chips. Free for the scientific community and industry." />
 
   <!-- Content Security Policy: blocks inline JS/XSS; allows Cloudflare Turnstile & Apps Script intake -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://challenges.cloudflare.com; connect-src 'self' https://flowanalyzer-pro-updates.web.app https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self' https://script.google.com;" />
@@ -48,11 +48,15 @@
       --cta-cobalt-hover: #004eeb;
       --cta-cobalt-glow: rgba(11, 99, 246, 0.26);
 
-      /* Controlled Micro-Accents & 6-Laser Optical Spectrum */
+      /* Controlled Micro-Accents & Status Colors */
       --gate-amber: #d95b16;
+      --amber-bg: #fff7ed;
+      --planned-slate: #1d4ed8;
+      --planned-bg: #eff6ff;
       --danger: #b91c1c;
       --ok-bg: #ecfdf3;
 
+      /* 6-Laser Optical Spectrum */
       --laser-355: #7c3aed;
       --laser-405: #4f46e5;
       --laser-488: #06b6d4;
@@ -274,7 +278,7 @@
 
     .hero-three-col {
       display: grid;
-      grid-template-columns: 1.04fr 0.99fr 0.97fr;
+      grid-template-columns: 1.05fr 0.98fr 0.97fr;
       gap: 26px;
       align-items: start;
     }
@@ -286,10 +290,10 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.045em;
       color: var(--competence-navy);
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(22, 58, 95, 0.16);
@@ -305,16 +309,17 @@
       border-radius: 50%;
       background: var(--terrace-emerald);
       box-shadow: 0 0 0 3px rgba(19, 138, 82, 0.18);
+      flex-shrink: 0;
     }
 
     .hero-copy h1 {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: clamp(2.1rem, 3.2vw, 3.05rem);
-      line-height: 1.1;
+      font-size: clamp(2.25rem, 3.35vw, 3.18rem);
+      line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--ink-primary);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .hero-copy h1 em {
@@ -323,20 +328,29 @@
       font-weight: 500;
     }
 
+    .hero-statement {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--competence-navy);
+      line-height: 1.45;
+      margin-bottom: 10px;
+      max-width: 495px;
+    }
+
     .hero-lead {
-      font-size: 0.98rem;
+      font-size: 0.93rem;
       color: var(--ink-secondary);
-      margin-bottom: 18px;
-      max-width: 485px;
+      margin-bottom: 16px;
+      max-width: 495px;
     }
 
     .pain-relief-list {
       list-style: none;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       gap: 7px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--ink-primary);
     }
 
@@ -358,7 +372,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-specs {
@@ -440,6 +454,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 5px;
     }
 
@@ -459,6 +474,7 @@
       padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .trust-microcopy {
@@ -593,8 +609,8 @@
     }
 
     .section-head {
-      max-width: 760px;
-      margin-bottom: 40px;
+      max-width: 840px;
+      margin-bottom: 36px;
     }
 
     .section-kicker {
@@ -614,33 +630,38 @@
       font-size: clamp(1.85rem, 2.8vw, 2.42rem);
       line-height: 1.15;
       letter-spacing: -0.015em;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       color: var(--ink-primary);
     }
 
     .section-head p {
       color: var(--ink-secondary);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
-    /* Workflow Comparison Cards */
-    .compare-cards {
+    /* Section 01: Five-Domain Connected Scientific Workflow Grid */
+    .workflow-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 20px;
     }
 
-    .compare-card {
+    .workflow-card {
+      grid-column: span 2;
       background: var(--surface-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-card);
-      padding: 26px 24px;
+      padding: 25px 24px;
       box-shadow: var(--shadow-elevated);
       display: flex;
       flex-direction: column;
     }
 
-    .compare-label {
+    .workflow-card.span-half {
+      grid-column: span 3;
+    }
+
+    .workflow-label {
       font-family: var(--font-mono);
       font-size: 0.7rem;
       text-transform: uppercase;
@@ -650,61 +671,69 @@
       font-weight: 600;
     }
 
-    .compare-card h3 {
+    .workflow-card h3 {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 1.24rem;
-      margin-bottom: 12px;
-    }
-
-    .compare-before {
-      font-size: 0.85rem;
-      color: var(--ink-muted);
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .compare-after {
-      font-size: 0.9rem;
+      font-size: 1.22rem;
+      margin-bottom: 10px;
       color: var(--ink-primary);
-      flex-grow: 1;
     }
 
-    .offline-sanctuary {
+    .workflow-card p {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    /* Scientific Independence & Local Compute Banner */
+    .independence-panel {
       margin-top: 24px;
       background: linear-gradient(125deg, #ffffff 0%, #f2f9f6 100%);
       border: 1px solid rgba(19, 138, 82, 0.22);
       border-radius: var(--radius-card);
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
       box-shadow: var(--shadow-elevated);
     }
 
-    .offline-sanctuary h3 {
+    .independence-col h3 {
       font-size: 1.04rem;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
       color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .offline-sanctuary p {
-      font-size: 0.89rem;
+    .independence-col p {
+      font-size: 0.87rem;
       color: var(--ink-secondary);
-      max-width: 820px;
+      line-height: 1.56;
     }
 
     .offline-pill {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--terrace-emerald);
       background: var(--ok-bg);
       border: 1px solid rgba(19, 138, 82, 0.2);
-      padding: 8px 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .compute-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--competence-navy);
+      background: #eef4fa;
+      border: 1px solid rgba(22, 58, 95, 0.18);
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -742,7 +771,73 @@
       font-size: 0.92rem;
     }
 
-    /* 6-Laser Audited Capabilities Grid */
+    /* Section 02: Feature-by-Feature Capability Guide (Available Now / Developing / Planned) */
+    .status-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 6px 18px -10px rgba(14, 30, 46, 0.08);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .status-available {
+      color: var(--terrace-emerald);
+      background: var(--ok-bg);
+      border: 1px solid rgba(19, 138, 82, 0.24);
+    }
+
+    .status-available::before { background: var(--terrace-emerald); }
+
+    .status-developing {
+      color: #b45309;
+      background: var(--amber-bg);
+      border: 1px solid rgba(217, 91, 22, 0.26);
+    }
+
+    .status-developing::before { background: var(--gate-amber); }
+
+    .status-planned {
+      color: var(--planned-slate);
+      background: var(--planned-bg);
+      border: 1px solid rgba(29, 78, 216, 0.22);
+    }
+
+    .status-planned::before { background: var(--planned-slate); }
+
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -755,6 +850,8 @@
       border-radius: var(--radius-card);
       padding: 24px 24px 22px;
       box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
     }
 
     .spec-meta {
@@ -787,15 +884,29 @@
     }
 
     .spec-card h3 {
-      font-size: 1.04rem;
-      margin-bottom: 8px;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
       letter-spacing: -0.01em;
+      color: var(--ink-primary);
     }
 
-    .spec-card p {
-      font-size: 0.86rem;
+    .tier-block {
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px dashed rgba(14, 30, 46, 0.11);
+    }
+
+    .tier-block:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .tier-block p {
+      font-size: 0.825rem;
       color: var(--ink-secondary);
-      line-height: 1.58;
+      line-height: 1.54;
+      margin-top: 5px;
     }
 
     .numbers-bar {
@@ -823,21 +934,23 @@
       font-weight: 600;
       line-height: 1.1;
       color: var(--competence-navy);
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
     .num-cell span {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--ink-muted);
+      line-height: 1.4;
+      display: block;
     }
 
-    /* HydroFlight Labs LLC Section */
+    /* Section 03: HydroFlight Labs LLC — Identity, Mission & Community Call */
     .hydroflight-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: 1.28fr 0.72fr;
       gap: 32px;
-      align-items: center;
+      align-items: start;
     }
 
     .hydroflight-copy h2 {
@@ -850,8 +963,24 @@
 
     .hydroflight-copy p {
       color: var(--ink-secondary);
-      font-size: 0.97rem;
+      font-size: 0.96rem;
       margin-bottom: 14px;
+    }
+
+    .mission-callout {
+      margin: 18px 0;
+      padding: 16px 20px;
+      background: linear-gradient(125deg, #ffffff 0%, #eef7f5 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--highland-teal);
+      border-radius: 0 12px 12px 0;
+      color: var(--ink-primary);
+      font-size: 0.97rem;
+      box-shadow: 0 8px 20px -10px rgba(14, 30, 46, 0.1);
+    }
+
+    .mission-callout strong {
+      color: var(--competence-navy);
     }
 
     .donation-panel {
@@ -862,17 +991,43 @@
       box-shadow: var(--shadow-elevated);
     }
 
+    .donation-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--terrace-emerald);
+      background: var(--ok-bg);
+      border: 1px solid rgba(19, 138, 82, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
     .donation-panel h3 {
       font-family: var(--font-serif);
       font-weight: 600;
-      font-size: 1.24rem;
+      font-size: 1.26rem;
       margin-bottom: 8px;
     }
 
     .donation-panel p {
       font-size: 0.88rem;
       color: var(--ink-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 14px;
+    }
+
+    .donation-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .donation-actions .btn {
+      width: 100%;
     }
 
     /* Footer */
@@ -907,12 +1062,17 @@
     @media (max-width: 1120px) {
       .hero-three-col { grid-template-columns: 1fr 1fr; }
       .register-card { grid-column: 1 / -1; }
-      .compare-cards, .spec-grid { grid-template-columns: repeat(2, 1fr); }
+      .workflow-grid { grid-template-columns: repeat(2, 1fr); }
+      .workflow-card, .workflow-card.span-half { grid-column: span 1; }
+      .workflow-card:last-child { grid-column: 1 / -1; }
+      .independence-panel { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
       .hydroflight-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 820px) {
-      .hero-three-col, .compare-cards, .protocol-strip, .spec-grid { grid-template-columns: 1fr; }
+      .hero-three-col, .workflow-grid, .protocol-strip, .spec-grid { grid-template-columns: 1fr; }
+      .workflow-card, .workflow-card.span-half, .workflow-card:last-child { grid-column: auto; }
       .numbers-bar { grid-template-columns: repeat(2, 1fr); }
       .num-cell:nth-child(2) { border-right: none; }
       .num-cell:nth-child(1), .num-cell:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
@@ -934,8 +1094,8 @@
       </a>
 
       <ul class="nav-links">
-        <li><a href="#workflow">Why One Workspace</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#workflow">Connected Workflow</a></li>
+        <li><a href="#capabilities">Capability Guide</a></li>
         <li><a href="#register">Register</a></li>
         <li><a href="#hydroflight">HydroFlight Labs</a></li>
       </ul>
@@ -982,33 +1142,37 @@
       </svg>
 
       <div class="container hero-three-col">
-        <!-- Column 1: Cytometrist-Focused Pitch + Plain-English Mac & RAM Requirements -->
+        <!-- Column 1: Integrated Scientific Platform Positioning -->
         <div class="hero-copy">
           <div class="trust-pill">
             <span class="dot" aria-hidden="true"></span>
-            <span>No Dongles · No Broken R Plugins · Free for Science</span>
+            <span>Built by a Flow Cytometry Scientist · Local on Mac · Free Access</span>
           </div>
 
           <h1>
-            Unmix, gate, cluster, and run stats—<em>without the Friday-night CSV relay.</em>
+            More Science. <em>Less Software.</em>
           </h1>
 
+          <p class="hero-statement">
+            Sophisticated scientific analysis should be accessible to everyone—not fragmented across expensive software subscriptions.
+          </p>
+
           <p class="hero-lead">
-            Built for cytometrists tired of walking back to an acquisition workstation just to fix multi-autofluorescence unmixing, fighting broken R or Java plugins for FlowSOM and UMAP, or rebuilding 30 statistical tables when Reviewer 2 asks to nudge an upstream singlet gate.
+            Introducing <strong>FlowAnalyzer Pro by HydroFlight Labs</strong>, an integrated macOS platform bringing flow cytometry analysis, computational biology, data visualization, and statistical exploration together in one environment.
           </p>
 
           <ul class="pain-relief-list">
-            <li>Inspect NxN matrices, single-stain QC, and multi-AF spectral unmixing locally</li>
-            <li>Compiled C++ UMAP, FlowSOM, Diffcyt, edgeR, and Milo—no external R setup</li>
-            <li><span>Patient and experimental <code>.fcs</code> files remain offline on your local disk</span></li>
+            <li><span>Built around nearly 20 years of hands-on flow cytometry and data-analysis experience so you don’t have to repeatedly export CSVs and reconnect analyses across separate tools</span></li>
+            <li><span>Performance-oriented native computational engines in Swift, C++, Apple Accelerate, and Metal—no external R or Python runtime setup</span></li>
+            <li><span>Raw <code>.fcs</code> files and event matrices stay on your Mac; network calls are limited to account sign-in, license checks, app updates, and optional feedback</span></li>
           </ul>
 
           <div class="hero-actions">
             <a href="#reg-name" class="btn btn-primary btn-large">
               Register for Free Installer (.dmg)
             </a>
-            <a href="https://donate.stripe.com/5kQ4gz1bSfn6aiL0tf83C00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-large">
-              Support via Donation
+            <a href="#capabilities" class="btn btn-secondary btn-large">
+              Explore Capability Guide
             </a>
           </div>
 
@@ -1026,8 +1190,8 @@
               v<span id="hero-version-tag">0.8.8</span> (<span id="hero-filesize">DMG</span>)
             </div>
             <div>
-              <strong>Data &amp; IRB Privacy</strong>
-              Offline local files (.fcs / .fapw)
+              <strong>Local Data Control</strong>
+              On-Mac processing (.fcs / .fapw)
             </div>
           </div>
         </div>
@@ -1181,9 +1345,9 @@
         <div class="register-card" id="register">
           <div class="register-card-header">
             <h2>Register &amp; Unlock DMG</h2>
-            <span class="free-pill">$0 · 1-Yr License</span>
+            <span class="free-pill">$0 · Free License</span>
           </div>
-          <p class="trust-microcopy">No USB dongle · No payment card · Offline local FCS analysis</p>
+          <p class="trust-microcopy">Free for academic &amp; industry scientists · Optional $15 donation · Local FCS processing</p>
 
           <form id="registration-form" data-endpoint="https://script.google.com/macros/s/AKfycbxJSckRBfjoVlEFSQCNeOWaR8NJbWLX-l01IZSvzIOT-FDzaPRPATKwc2Eho1iIgLd2/exec" novalidate>
             <div class="form-group">
@@ -1194,12 +1358,13 @@
             <div class="form-group">
               <label class="form-label" for="reg-email">Institutional or Work Email <span class="req">*</span></label>
               <input class="form-input" type="email" id="reg-email" name="email" required maxlength="254" autocomplete="email" placeholder="mlin@institute.org" />
+              <p class="field-hint">Use the exact same email spelling and casing when creating your in-app account.</p>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="reg-org">Organization / Lab <span class="req">*</span></label>
               <input class="form-input" type="text" id="reg-org" name="organization" required maxlength="160" autocomplete="organization" placeholder="UCSF — Dept. of Immunology" />
-              <p class="field-hint">Use this exact spelling again when creating your in-app account.</p>
+              <p class="field-hint">Exact case-sensitive match required when creating your in-app account.</p>
             </div>
 
             <div class="form-group">
@@ -1218,21 +1383,21 @@
             </div>
 
             <div class="form-group">
-              <span class="form-label">Community License &amp; RUO Terms <span class="req">*</span></span>
-              <div class="terms-box" tabindex="0" aria-label="FlowAnalyzer Pro Community License Terms">
-                <h4>1. Revocable 1-Year Community License</h4>
-                <p>HydroFlight Labs LLC grants approved registrants a non-exclusive, non-transferable, revocable one-year license to use FlowAnalyzer Pro for scientific research and educational analysis. Licenses bind to your approved email and exact organization and may be renewed annually.</p>
+              <span class="form-label">License &amp; RUO Terms <span class="req">*</span></span>
+              <div class="terms-box" tabindex="0" aria-label="FlowAnalyzer Pro License Terms">
+                <h4>1. Revocable 1-Year License</h4>
+                <p>HydroFlight Labs LLC grants approved registrants across the scientific community and industry a non-exclusive, non-transferable, revocable one-year license to use FlowAnalyzer Pro for scientific research, R&amp;D, and educational analysis. Licenses bind to your approved email and exact case-sensitive organization and may be renewed annually.</p>
                 <h4>2. Research Use Only (Not for Clinical Diagnostics)</h4>
                 <p>FlowAnalyzer Pro is supplied strictly for <strong>Research Use Only (RUO)</strong> and is not cleared or approved for clinical, diagnostic (IVD), or patient-management use.</p>
                 <h4>3. Acceptable Use &amp; Revocation</h4>
                 <p>You agree not to redistribute the installer, share credentials, misrepresent affiliation, reverse-engineer, or bypass entitlement checks. HydroFlight Labs LLC may suspend or revoke access at any time for misuse; revocation locks analysis tools without deleting local workspace files.</p>
-                <h4>4. Local Data Stewardship &amp; Warranty Disclaimer</h4>
-                <p>Experimental files remain local on your Mac; you are responsible for backups, data governance, and independent scientific verification. PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND; HYDROFLIGHT LABS LLC SHALL NOT BE LIABLE FOR ANY DAMAGES OR DATA LOSS.</p>
+                <h4>4. Local Data Stewardship &amp; Network Scope</h4>
+                <p>Raw experimental <code>.fcs</code> files remain local on your Mac; network requests are used for Firebase account authentication, profile sync, periodic license checks, Sparkle update checks, and user-submitted feedback. You are responsible for backups, data governance, and independent scientific verification. PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND; HYDROFLIGHT LABS LLC SHALL NOT BE LIABLE FOR ANY DAMAGES OR DATA LOSS.</p>
               </div>
 
               <label class="checkbox-row" for="reg-terms">
                 <input type="checkbox" id="reg-terms" name="acceptedTerms" required />
-                <span>I agree to the Research-Use-Only Community License Terms, including annual renewal and revocation for misuse.</span>
+                <span>I agree to the Research-Use-Only License Terms, including annual renewal and revocation for misuse.</span>
               </label>
             </div>
 
@@ -1262,157 +1427,276 @@
       </div>
     </section>
 
-    <!-- Section 1: Unified Workflow -->
+    <!-- Section 1: One Connected Scientific Workflow -->
     <section id="workflow" class="content-section">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">01 · Unbroken Single-Cell Provenance</span>
-          <h2>When Reviewer 2 asks to move an upstream gate, your stats and figures update in place.</h2>
+          <span class="section-kicker">01 · One Connected Scientific Workflow</span>
+          <h2>Scientists shouldn’t have to export dozens of CSVs just to reconnect their own experiments.</h2>
           <p>
-            In a conventional workflow, nudging one live/singlet boundary or swapping an autofluorescence control means re-exporting dozens of CSVs and rebuilding statistical tables by hand. FlowAnalyzer Pro keeps raw events, models, and layouts connected inside one reactive workspace.
+            Built around nearly 20 years of hands-on flow cytometry and data-analysis experience, FlowAnalyzer Pro keeps raw event files, computational models, tables, visualizations, and figure layouts in one workspace. Refining an upstream gate automatically updates descendant gates, Boolean populations, derived channels, active tables/charts, and active layout pages in place—while flagging screening, titration, proliferation, and cell-cycle runs when inputs change, and keeping high-dimensional embeddings, trajectories, and cohort tests as explicit re-run snapshots.
           </p>
         </div>
 
-        <div class="compare-cards">
-          <article class="compare-card">
-            <span class="compare-label">vs. Standalone Gating &amp; Acquisition Software</span>
-            <h3>Transparent Unmixing &amp; Live Gates</h3>
-            <p class="compare-before">
-              <strong>The daily headache:</strong> Walking back to an acquisition workstation to fix below-zero spectral streaking, waiting on laggy plots, or exporting flat CSVs that lose lineage the moment a gate moves.
-            </p>
-            <p class="compare-after">
-              <strong>In FlowAnalyzer Pro:</strong> Re-unmix raw spectral files on your Mac with multi-population autofluorescence extraction, inspect NxN overlays and single-stain QC, and keep every downstream table and cluster live-linked.
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <span class="workflow-label">01 · Flow Cytometry Analysis</span>
+            <h3>Gating, Unmixing &amp; Acquisition QC</h3>
+            <p>
+              Import and organize FCS cohorts, build interactive hierarchical and Boolean gates with reference-guided gate-shape learning, run conventional compensation and multi-autofluorescence spectral unmixing with NxN review, and filter acquisition anomalies using reviewed FlowAI and PeacoQC traces.
             </p>
           </article>
 
-          <article class="compare-card">
-            <span class="compare-label">vs. Standalone Biostatistics Packages</span>
-            <h3>Biostatistics Without Copy-Paste</h3>
-            <p class="compare-before">
-              <strong>The daily headache:</strong> Exporting % parent, count, and MFI columns to CSV, transposing donor rows in spreadsheets, and hoping nobody misaligns a treatment group.
-            </p>
-            <p class="compare-after">
-              <strong>In FlowAnalyzer Pro:</strong> Run paired/unpaired tests, ordinary/Welch/repeated-measures ANOVA, Holm–Šídák/BH corrections, 4PL/5PL dose-response curves (EC50, IC50, SolveDose, AUC), and mixed-effects models directly on gated tables.
+          <article class="workflow-card">
+            <span class="workflow-label">02 · Computational Analysis</span>
+            <h3>Native High-Dimensional Discovery</h3>
+            <p>
+              Explore single-cell populations using compiled, in-process implementations of PCA, UMAP, PaCMAP, t-SNE, ForceAtlas2, FlowSOM consensus metaclustering, Leiden/Louvain community graphs, trajectory curves, and cohort differential abundance and state testing—without managing external R or Python packages.
             </p>
           </article>
 
-          <article class="compare-card">
-            <span class="compare-label">vs. Standalone Visualization &amp; Scripting Suites</span>
-            <h3>Discovery &amp; Plates Without Package Hell</h3>
-            <p class="compare-before">
-              <strong>The daily headache:</strong> Wrestling with broken external R or Java plugin dependencies just to run FlowSOM or UMAP, or rebuilding plate metadata joins in a separate visualization suite.
+          <article class="workflow-card">
+            <span class="workflow-label">03 · Interactive Data Analysis</span>
+            <h3>Tables, Joins &amp; Linked Dashboards</h3>
+            <p>
+              Generate 19 live population statistics across samples by gate path, build typed calculated columns and relational Data Canvas joins, and explore 23 visualization and table kinds (35 menu choices) with layered marks, trellis faceting, multi-well plate heatmaps, lasso cross-filtering, and saved dashboard states.
             </p>
-            <p class="compare-after">
-              <strong>In FlowAnalyzer Pro:</strong> Run compiled C++ UMAP, FlowSOM, Diffcyt, edgeR, and Milo out of the box, alongside 23 interactive chart kinds, linked lasso brushing, and 96/384/1536-well plate heatmaps.
+          </article>
+
+          <article class="workflow-card span-half">
+            <span class="workflow-label">04 · Biological Analysis</span>
+            <h3>Statistical Exploration &amp; Cellular Kinetics</h3>
+            <p>
+              Run parametric and non-parametric group comparisons, ANOVA variants, multiple-comparison corrections, linear and generalized mixed-effects models, 4PL/5PL nonlinear regression and table dose-response functions, dye-dilution proliferation mixtures, and univariate or bivariate cell-cycle models directly on live workspace tables.
+            </p>
+          </article>
+
+          <article class="workflow-card span-half">
+            <span class="workflow-label">05 · Specialized Cytometry Resources</span>
+            <h3>Titrations, Panel Assistance &amp; Optical Catalogs</h3>
+            <p>
+              Plan and evaluate experiments with guided antibody titration workflows (biological-replicate grouping, stain-index fitting, and reviewed gates), reference-guided panel-design draft optimization, 121 curated OMIP panel references, 55 reviewed manufacturer cytometer configurations (+107 OMIP-supplied entries), 1,783 fluorophore spectral curves (+742 channel signatures), and autofluorescence profiles.
             </p>
           </article>
         </div>
 
-        <div class="offline-sanctuary">
-          <div>
-            <h3>Built for IRB Peace of Mind &amp; Offline Work</h3>
+        <div class="independence-panel">
+          <div class="independence-col">
+            <h3>
+              <span>Built for Scientific Independence</span>
+              <span class="offline-pill">Local .FCS &amp; .FAPW</span>
+            </h3>
             <p>
-              No uploading clinical or proprietary <code>.fcs</code> files to third-party clouds, and no getting locked out of your workspace on a flight or behind an institutional firewall. Your data stays on your local drive, while license checks cache securely in macOS Keychain for up to 24 hours offline.
+              FlowAnalyzer Pro processes raw <code>.fcs</code> files, event matrices, and local diagnostics on your Mac without third-party analytics SDKs. Outbound connections are limited to Firebase account authentication and profile sync, periodic license checks (cached in macOS Keychain for up to 24 hours offline; analysis tools lock after 24 hours offline without deleting local <code>.fapw</code> or <code>.fcs</code> files), Sparkle update checks, and user-submitted feature requests.
             </p>
           </div>
-          <span class="offline-pill">Local .FCS &amp; .FAPW</span>
+
+          <div class="independence-col">
+            <h3>
+              <span>Native Apple Silicon Compute</span>
+              <span class="compute-pill">Swift · C++ · Accelerate · Metal</span>
+            </h3>
+            <p>
+              Computational engines are implemented natively using Swift, C++, LAPACK/BLAS via Apple’s Accelerate framework, ARM NEON SIMD vectorization, and Metal GPU shaders—designed to deliver responsive analysis while making efficient use of the Mac hardware scientists already own.
+            </p>
+          </div>
         </div>
 
         <div class="protocol-strip" aria-label="Three-step installation and activation guide">
           <div class="protocol-step">
             <span>Step 01</span>
             <strong>Register &amp; Download DMG</strong>
-            Submit the form above to unlock the installer for Mac M1+ chips (macOS 26.5+; 8 GB RAM min, 16 GB+ recommended).
+            Submit the registration form above to unlock the installer for Mac M1+ chips (macOS 26.5+; 8 GB RAM min, 16 GB+ recommended).
           </div>
           <div class="protocol-step">
             <span>Step 02</span>
             <strong>Drag to Applications &amp; Sign Up</strong>
-            Move FlowAnalyzer Pro into <code>Applications</code> and choose <strong>Create Account</strong> using the exact Email and Organization entered above.
+            Move FlowAnalyzer Pro into <code>Applications</code> and choose <strong>Create Account</strong> using the exact case-sensitive Email and Organization entered above.
           </div>
           <div class="protocol-step">
             <span>Step 03</span>
             <strong>Approval &amp; Yearly Access</strong>
-            Once HydroFlight Labs approves your 1-year community record, click <strong>Check Subscription</strong> in-app to unlock analysis.
+            Once HydroFlight Labs activates your 1-year license record, click <strong>Check Subscription</strong> in-app to unlock analysis.
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: 6-Laser Audited Capabilities (355, 405, 488, 561, 640, 808 nm) -->
+    <!-- Section 2: Feature-by-Feature Capability Guide (Available Now / Developing / Planned) -->
     <section id="capabilities" class="content-section alt-bg">
       <div class="container">
         <div class="section-head">
-          <span class="section-kicker">02 · Mathematical Transparency, Zero External Plugins</span>
-          <h2>Every algorithm compiled directly into the desktop binary.</h2>
+          <span class="section-kicker">02 · Transparent Capability &amp; Maturity Guide</span>
+          <h2>What you can rely on today—and what we are building next.</h2>
           <p>
-            No fragile R, Python, or Java bridges to install, troubleshoot, or break after an OS update.
+            Experienced scientists deserve clarity before adopting an analytical platform. Every algorithm below runs natively in-process rather than calling external R or Python scripts, and each capability area distinguishes production-wired tools from features undergoing validation or planned on our community roadmap.
           </p>
         </div>
 
+        <div class="status-legend" aria-label="Capability status definitions">
+          <div class="legend-item">
+            <span class="status-badge status-available">Available Now</span>
+            <span>Implemented and wired into the current macOS build</span>
+          </div>
+          <div class="legend-item">
+            <span class="status-badge status-developing">Developing</span>
+            <span>Experimental, heuristic, or undergoing expanded validation</span>
+          </div>
+          <div class="legend-item">
+            <span class="status-badge status-planned">Planned</span>
+            <span>On the roadmap and prioritized with researcher feedback</span>
+          </div>
+        </div>
+
         <div class="spec-grid">
+          <!-- Domain 1 -->
           <article class="spec-card">
             <div class="spec-meta">
               <span class="laser-tag" style="--laser-color: var(--laser-355);">355 nm UV · Core Cytometry</span>
-              <span>Compiled C++</span>
+              <span>C++ / Metal</span>
             </div>
-            <h3>Gating, Learning &amp; Acquisition QC</h3>
-            <p>Six gate geometries, Boolean expressions, Gating-ML exchange, derived channels, hierarchy backgating, reference-guided gate-shape learning, population auto-naming, combinatorial phenotyping, concatenation, analytical downsampling, and reviewed FlowAI + PeacoQC trace filtering.</p>
+            <h3>FCS, Gating &amp; Acquisition QC</h3>
+
+            <div class="tier-block">
+              <span class="status-badge status-available">Available Now</span>
+              <p>Single-dataset list-mode FCS reader (FCS 2.0–3.2 compatible) and FCS 3.1 export; 6 gate geometries, Boolean bitset expressions, and Gating-ML 2.0 exchange (standard 2D/Boolean subset); bytecode-compiled derived channels; hierarchy backgating (depth ≥ 3; intersection approximation on Boolean/virtual paths); reference-guided gate-shape learning; marker-based phenotype naming suggestions; combinatorial phenotyper; concatenation; seeded SplitMix64 downsampling; reviewed FlowAI and PeacoQC filtering (opt-in mask for export and reductions).</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-developing">Developing</span>
+              <p>Partial <code>.linearized</code> export conversion for legacy <code>$PnE</code> log-encoded integer channels on uncompensated or global-spillover paths.</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-planned">Planned</span>
+              <p>Multi-dataset (<code>$NEXTDATA</code>) FCS container import and spectral/source-specific <code>$PnE</code> export conversion.</p>
+            </div>
           </article>
 
+          <!-- Domain 2 -->
           <article class="spec-card">
             <div class="spec-meta">
               <span class="laser-tag" style="--laser-color: var(--laser-405);">405 nm V · Spillover &amp; Spectra</span>
               <span>SVD / LAPACK</span>
             </div>
             <h3>Compensation &amp; Spectral Unmixing</h3>
-            <p>Median-difference, Huber robust regression, and AutoSpill alongside OLS, WLS, and Poisson/Hybrid Poisson spectral unmixing, weight optimization, multi-population autofluorescence subtraction, single-stain control QC, NxN grading/manual tuning, and matrix run comparisons.</p>
+
+            <div class="tier-block">
+              <span class="status-badge status-available">Available Now</span>
+              <p>Median-difference, Huber robust regression, and AutoSpill conventional compensation; OLS, WLS, and nonnegative Poisson / Hybrid Poisson spectral unmixing; detector weight calibration; multi-population autofluorescence extraction and subtraction (Gated Medians &amp; AutoSpectral); single-stain control QC; NxN grading and save-as-copy manual tuning; matrix run comparison; staged, rollback-protected workspace application for spectral unmixing and sequential multi-sample application for conventional compensation.</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-developing">Developing</span>
+              <p>Single-cell WLS (<code>scWLSM</code>, exposed in-app as experimental).</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-planned">Planned</span>
+              <p>Multi-population polygon autofluorescence support for spectral reference-estimation AutoSpill and transactional rollback for conventional compensation.</p>
+            </div>
           </article>
 
+          <!-- Domain 3 -->
           <article class="spec-card">
             <div class="spec-meta">
               <span class="laser-tag" style="--laser-color: var(--laser-488);">488 nm B · High-Dimensional</span>
               <span>HNSW / SIMD</span>
             </div>
-            <h3>Embeddings, FlowSOM &amp; Trajectories</h3>
-            <p>PCA, Barnes-Hut and FFT t-SNE/opt-SNE, UMAP, PaCMAP/LocalMAP, ForceAtlas2 layouts, FlowSOM consensus metaclustering (MST, star charts, heatmaps, auto-naming, and 1-click gate materialization), Leiden/Louvain PAGA graphs, Slingshot splines, and Wishbone/Destiny diffusion maps.</p>
-          </article>
+            <h3>Embeddings, Clustering &amp; Trajectories</h3>
 
-          <article class="spec-card">
-            <div class="spec-meta">
-              <span class="laser-tag" style="--laser-color: var(--laser-561);">561 nm YG · Stats &amp; Kinetics</span>
-              <span>Nonlinear &amp; GLMM</span>
+            <div class="tier-block">
+              <span class="status-badge status-available">Available Now</span>
+              <p>Native PCA (with reference projection), UMAP (HNSW index + reference projection), PaCMAP/LocalMAP (with frozen projector), Barnes–Hut and FFT t-SNE/opt-SNE, and ForceAtlas2; FlowSOM with consensus metaclustering, MST/star/heatmap views, metacluster auto-naming, and gate materialization; Leiden/Louvain PAGA graphs (with in-app single-channel Hungarian F1/precision/recall cluster validation), Slingshot splines, and Wishbone/Destiny-style diffusion maps.</p>
             </div>
-            <h3>Biostatistics, 4PL/5PL &amp; Cell Cycle</h3>
-            <p>18 population statistics, t-tests, Mann–Whitney, Wilcoxon, ANOVA variants, Kruskal–Wallis, Friedman, Holm–Šídák/BH corrections, 4PL/5PL dose-response functions, mixed-effects models, 256-bin EM dye-dilution proliferation, and univariate (Dean–Jett–Fox, Watson, RepliFlow) + bivariate cell cycle.</p>
-          </article>
 
-          <article class="spec-card">
-            <div class="spec-meta">
-              <span class="laser-tag" style="--laser-color: var(--laser-640);">640 nm R · Panels, Plates &amp; Figures</span>
-              <span>Vector &amp; 1200 DPI</span>
+            <div class="tier-block">
+              <span class="status-badge status-developing">Developing</span>
+              <p>Heuristic landmark and inverse-squared-distance k-NN reference interpolation for t-SNE embeddings (in-workspace and streaming modes).</p>
             </div>
-            <h3>Titrations, Spectra, Screening &amp; Layouts</h3>
-            <p>121 OMIP panels, guided antibody titration (Michaelis–Menten stain-index fit with reviewed gates), panel design wizard, 2,563 fluorophore spectra, 96/384/1536-well plate heatmaps with CSV metadata merge previews, sample-aware batch layouts, 1200-DPI plot PNGs, and tiled PDF printing.</p>
+
+            <div class="tier-block">
+              <span class="status-badge status-planned">Planned</span>
+              <p>Native out-of-sample t-SNE optimization and published cross-tool numerical equivalence reports.</p>
+            </div>
           </article>
 
+          <!-- Domain 4 -->
           <article class="spec-card">
             <div class="spec-meta">
               <span class="laser-tag" style="--laser-color: var(--laser-808);">808 nm IR · Cohort Discovery</span>
-              <span>C++ (-O3)</span>
+              <span>Native C++ (-O3)</span>
             </div>
             <h3>Differential Abundance &amp; State</h3>
-            <p>Compiled C++ cohort testing without external scripts: TMM-normalized negative-binomial GLM likelihood-ratio testing (edgeR-style), Diffcyt-FlowSOM with limma empirical-Bayes state tests and consensus seed alignment, and Milo kNN neighborhood testing with spatial FDR.</p>
+
+            <div class="tier-block">
+              <span class="status-badge status-available">Available Now</span>
+              <p>Native C++ (<code>-O3</code>) statistical testing: TMM-normalized negative-binomial GLM likelihood-ratio testing (edgeR-style, with volcano plots and CSV export), Diffcyt-style FlowSOM abundance and limma empirical-Bayes state testing with 5-seed Jaccard consensus alignment, and Milo-style kNN neighborhood testing with spatial FDR (including volcano plots and workspace chart/table publishing for Diffcyt and Milo).</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-planned">Planned</span>
+              <p>User-configurable Milo neighborhood count filtering, workspace table publishing for standalone edgeR-style runs, small-cohort filtering diagnostics, and bundled comparative validation vignettes against reference R workflows.</p>
+            </div>
+          </article>
+
+          <!-- Domain 5 -->
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-561);">561 nm YG · Stats &amp; Biology</span>
+              <span>Nonlinear &amp; GLMM</span>
+            </div>
+            <h3>Statistics, Proliferation &amp; Cell Cycle</h3>
+
+            <div class="tier-block">
+              <span class="status-badge status-available">Available Now</span>
+              <p>Student/Welch/paired t-tests, Mann–Whitney, Wilcoxon, ordinary/Welch/repeated-measures ANOVA (Geisser–Greenhouse), Kruskal–Wallis, Friedman, and Holm–Šídák/Bonferroni/BH corrections; 4PL/5PL regression and calculated-column functions (<code>Fit4PL</code>, <code>Fit5PL</code>, <code>EC50</code>, <code>IC50</code>, <code>Predict4PL/5PL</code>, <code>SolveDose4PL/5PL</code>, <code>AUC</code>); LMM/GLMM (Gaussian, Binomial, Poisson, Negative Binomial with random intercepts and uncorrelated slopes); 256-bin EM dye-dilution proliferation (200 iterations); Dean–Jett–Fox and bivariate DNA-synthesis cell cycle.</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-developing">Developing</span>
+              <p>Watson Pragmatic univariate cell-cycle envelopes (pending independent numerical validation) and binned MAP RepliFlow kinetics approximation.</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-planned">Planned</span>
+              <p>Native Tukey and Dunnett post-hoc adjustments, zero-inflated/hurdle GLMM likelihoods, automated undivided Generation-0 peak picking, and univariate doublet/debris deconvolution.</p>
+            </div>
+          </article>
+
+          <!-- Domain 6 -->
+          <article class="spec-card">
+            <div class="spec-meta">
+              <span class="laser-tag" style="--laser-color: var(--laser-640);">640 nm R · Visuals, Panels &amp; HTS</span>
+              <span>Metal &amp; Layouts</span>
+            </div>
+            <h3>Visualizations, Layouts, Panels &amp; Plates</h3>
+
+            <div class="tier-block">
+              <span class="status-badge status-available">Available Now</span>
+              <p>19 population statistics, Data Canvas joins/relations (14 transforms), typed expression builder, 23 chart/table kinds (35 menu choices, 6 style presets), 20 layer marks, trellis faceting, linked brushing, and saved dashboard states; 4-stage guided antibody titration, 121 OMIP panels, 1,783 fluorophore spectral curves (+742 channel signatures; 2,563 bundled reference records); 96/384/1536-well plate layouts, heatmaps, and CSV metadata merge preview and application; sample-aware batch layouts (plots/tables), up to 1200-DPI plot PNGs (600-DPI charts), and tiled macOS page printing.</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-developing">Developing</span>
+              <p>Heuristic reference-guided panel-design draft optimization (research prototype) and read-only multi-well candidate dose-series recognition.</p>
+            </div>
+
+            <div class="tier-block">
+              <span class="status-badge status-planned">Planned</span>
+              <p>UI spreading-propensity prediction for panel design, batch layout propagation for charts/legends/NxN/plates, HTS Z′-factor and automated hit/control calling, 1-click plate-to-4PL/5PL curve fitting, and direct whole-page PDF/PNG export.</p>
+            </div>
           </article>
         </div>
 
         <div class="numbers-bar">
           <div class="num-cell">
             <strong>23</strong>
-            <span>Interactive Chart &amp; Table Kinds (35 Presets)</span>
+            <span>Chart &amp; Table Kinds (35 Menu Choices)</span>
           </div>
           <div class="num-cell">
-            <strong>2,563</strong>
-            <span>Bundled Fluorophore &amp; Dye Spectra</span>
+            <strong>1,783</strong>
+            <span>Fluorophore Spectral Curves (+742 Channel Signatures)</span>
           </div>
           <div class="num-cell">
             <strong>121</strong>
@@ -1420,34 +1704,48 @@
           </div>
           <div class="num-cell">
             <strong>162</strong>
-            <span>Instrument Optical Configurations</span>
+            <span>Seeded Cytometer Configs (55 Manufacturer · 107 OMIP)</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: HydroFlight Labs LLC -->
+    <!-- Section 3: HydroFlight Labs LLC — A Different Approach to Scientific Software -->
     <section id="hydroflight" class="content-section" style="border-bottom: none;">
       <div class="container hydroflight-grid">
         <div class="hydroflight-copy">
-          <span class="section-kicker">03 · Behind the Project</span>
-          <h2>HydroFlight Labs LLC</h2>
+          <span class="section-kicker">03 · HydroFlight Labs LLC</span>
+          <h2>Independent scientific technology, built by people who understand research.</h2>
           <p>
-            HydroFlight Labs is an independent research services company focused on clearing the everyday obstacles that sit between a biological sample and trustworthy, decision-ready data.
+            FlowAnalyzer Pro was developed over approximately six months using modern AI-assisted development tools, guided by nearly two decades of practical flow cytometry and data-analysis experience. It reflects a conviction that scientists should be empowered to build and use sophisticated analytical tools without being held back by the cost and fragmentation of traditional scientific software.
           </p>
+
+          <div class="mission-callout">
+            <strong>Our mission:</strong> HydroFlight Labs exists to enable researchers to do even more with less to accelerate progress in science and improve human lives.
+          </div>
+
           <p>
-            Part of that friction happens after acquisition—inside rationed dongle licenses, broken plugin chains, and fragile spreadsheet handoffs—which is why we built FlowAnalyzer Pro and opened it freely to the scientific community. The rest happens earlier in an experiment’s life, where accessing high-parameter cytometry still follows rigid logistical assumptions. We are quietly building service models that don’t exist yet so researchers can spend less energy coordinating infrastructure and more time doing science.
+            FlowAnalyzer Pro is the first expression of that mission. As we work alongside academic labs, cytometry core facilities, and biotech researchers, we are continuing to expand this platform—and developing broader scientific technologies and research-service models designed to make rigorous experimentation far more accessible.
           </p>
         </div>
 
         <div class="donation-panel">
-          <h3>Community-Supported Research Tools</h3>
+          <span class="donation-badge">Free Access · Optional $15 Donation</span>
+          <h3>Shaped by the Scientific Community</h3>
           <p>
-            Rigorous cytometry analysis shouldn’t be rationed to one shared workstation down the hall. FlowAnalyzer Pro is free for researchers; optional donations help fund ongoing maintenance, release signing, and validation.
+            FlowAnalyzer Pro is free for the scientific community and industry, with an optional suggested <strong>$15 donation</strong> to help support ongoing development, Apple release signing, and validation benchmarks.
           </p>
-          <a href="https://donate.stripe.com/5kQ4gz1bSfn6aiL0tf83C00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
-            Make an Optional Donation →
-          </a>
+          <p>
+            <strong>Try it. Challenge it. Help shape what comes next.</strong> Tell us where it excels, where your workflow hits friction, and which capabilities your lab needs prioritized.
+          </p>
+          <div class="donation-actions">
+            <a href="https://donate.stripe.com/5kQ4gz1bSfn6aiL0tf83C00" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Contribute Optional $15 Donation →
+            </a>
+            <a href="mailto:info@hydroflightlabs.com?subject=FlowAnalyzer%20Pro%20Feedback" class="btn btn-secondary">
+              Share Technical Feedback →
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1455,10 +1753,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>&copy; 2026 HydroFlight Labs LLC. All rights reserved.</div>
+      <div>&copy; 2026 HydroFlight Labs LLC · <a href="https://www.hydroflightlabs.com" style="color: inherit; text-decoration: none;">www.hydroflightlabs.com</a></div>
       <ul class="footer-links">
-        <li><a href="#workflow">Workflow</a></li>
-        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#workflow">Connected Workflow</a></li>
+        <li><a href="#capabilities">Capability Guide</a></li>
         <li><a href="#register">Register &amp; Terms</a></li>
         <li><a href="mailto:info@hydroflightlabs.com">info@hydroflightlabs.com</a></li>
       </ul>
