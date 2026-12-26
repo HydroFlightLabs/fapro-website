@@ -15,8 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <!-- Load main.js before Turnstile with defer (no async) so callbacks exist before Cloudflare runs -->
   <script src="assets/main.js" defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 
   <style>
     :root {
@@ -724,7 +725,7 @@
       color: var(--ink-secondary);
     }
 
-    .protocol-step span {
+    .protocol-step > span:first-child {
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 600;
@@ -1321,7 +1322,7 @@
           <div class="protocol-step">
             <span>Step 01</span>
             <strong>Register &amp; Download DMG</strong>
-            Submit the form above to unlock the installer for Mac M1+ chips (macOS <span style="display: inline; color: #1d4ed8; font-family: monospace; font-weight: 600;">26.5+</span>; 8 GB RAM min, 16 GB+ recommended).
+            Submit the form above to unlock the installer for Mac M1+ chips (macOS 26.5+; 8 GB RAM min, 16 GB+ recommended).
           </div>
           <div class="protocol-step">
             <span>Step 02</span>
