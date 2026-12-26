@@ -2,8 +2,8 @@
   'use strict';
 
   const RELEASE_CONFIG = {
-    feedUrl: 'https://flowanalyzer-pro-updates.web.app/updates/appcast.xml',
-    fallbackDmgUrl: 'https://flowanalyzer-pro-updates.web.app/updates/FlowAnalyzer-Pro-1.0.9.dmg'
+    feedUrl: 'https://downloads.hydroflightlabs.com/updates/appcast.xml',
+    fallbackDmgUrl: ''
   };
 
   let resolvedDmgUrl = RELEASE_CONFIG.fallbackDmgUrl;
