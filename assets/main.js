@@ -17,9 +17,10 @@
   let emailTouched = false;
   let passwordTouched = false;
   let confirmTouched = false;
+  let confirmBlurred = false;
   let submitAttempted = false;
 
-  const form = document.getElementById('registration-form');
+  const form = document.getElementById('account-registration-form');
   const nameInput = document.getElementById('reg-name');
   const emailInput = document.getElementById('reg-email');
   const orgInput = document.getElementById('reg-org');
@@ -27,15 +28,43 @@
   const passwordInput = document.getElementById('reg-password');
   const confirmInput = document.getElementById('reg-password-confirm');
   const termsInput = document.getElementById('reg-terms');
-  const submitBtn = document.getElementById('submit-reg-btn');
+  const submitBtn = document.getElementById('create-account-btn');
   const downloadLink = document.getElementById('dmg-download-link');
   const statusEl = document.getElementById('form-status');
   const emailHint = document.getElementById('email-hint');
-  const passwordHint = document.getElementById('password-hint');
+  const passwordLengthHint = document.getElementById('password-length-hint');
+  const passwordMatchHint = document.getElementById('password-match-hint');
+  const accountReadyCard = document.getElementById('account-ready-card');
+  const accountReadyTitle = document.getElementById('account-ready-title');
+  const accountReadyDetail = document.getElementById('account-ready-detail');
 
   // Matches AccountRegistrationProfile.validEmail & field bounds in AccountProfileStore.swift
   function isValidEmail(value) {
     return value.length > 0 && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function setPasswordVisibility(button, visible) {
+    const targetId = button?.getAttribute('data-target');
+    const input = targetId ? document.getElementById(targetId) : null;
+    if (!button || !input) return;
+
+    input.type = visible ? 'text' : 'password';
+    button.setAttribute('aria-pressed', visible ? 'true' : 'false');
+    const noun = targetId === 'reg-password-confirm' ? 'confirm password' : 'password';
+    const label = (visible ? 'Hide ' : 'Show ') + noun;
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+
+    const eye = button.querySelector('.icon-eye');
+    const eyeOff = button.querySelector('.icon-eye-off');
+    if (eye) eye.hidden = visible;
+    if (eyeOff) eyeOff.hidden = !visible;
+  }
+
+  function resetAllPasswordVisibilityToMasked() {
+    document.querySelectorAll('.password-toggle-btn').forEach((btn) => {
+      setPasswordVisibility(btn, false);
+    });
   }
 
   function getDisabledReason() {
@@ -86,6 +115,7 @@
       role.length > 0 &&
       password.length >= MIN_PASSWORD_LENGTH &&
       password.length <= MAX_PASSWORD_LENGTH &&
+      confirm.length > 0 &&
       password === confirm &&
       termsInput.checked
     );
@@ -107,35 +137,62 @@
       }
     }
 
-    if (passwordInput && confirmInput && passwordHint) {
+    if (passwordInput && passwordLengthHint) {
       const pwd = passwordInput.value;
-      const conf = confirmInput.value;
       const pwdTooShort = (passwordTouched || submitAttempted) && pwd.length < MIN_PASSWORD_LENGTH;
       const pwdTooLong = pwd.length > MAX_PASSWORD_LENGTH;
-      const mismatch = !pwdTooShort && !pwdTooLong && (confirmTouched || submitAttempted) && pwd !== conf;
+      const pwdOk = pwd.length >= MIN_PASSWORD_LENGTH && !pwdTooLong;
 
       passwordInput.classList.toggle('is-invalid', pwdTooShort || pwdTooLong);
-      confirmInput.classList.toggle('is-invalid', mismatch);
+      passwordInput.classList.toggle('is-valid', pwdOk);
 
       if (pwdTooShort) {
-        passwordHint.textContent = pwd.length === 0
+        passwordLengthHint.textContent = pwd.length === 0
           ? `Enter a password (at least ${MIN_PASSWORD_LENGTH} characters).`
           : `Password must be at least ${MIN_PASSWORD_LENGTH} characters (${pwd.length}/${MIN_PASSWORD_LENGTH}).`;
-        passwordHint.className = 'field-hint error';
+        passwordLengthHint.className = 'field-hint error';
       } else if (pwdTooLong) {
-        passwordHint.textContent = 'Password exceeds maximum supported length.';
-        passwordHint.className = 'field-hint error';
-      } else if (mismatch) {
-        passwordHint.textContent = conf.length === 0
-          ? 'Re-enter your password to confirm.'
-          : 'Passwords do not match.';
-        passwordHint.className = 'field-hint error';
-      } else if ((passwordTouched || confirmTouched) && pwd.length >= MIN_PASSWORD_LENGTH && pwd === conf) {
-        passwordHint.textContent = 'Password ready ✓ — use this email & password to Sign In inside FlowAnalyzer Pro.';
-        passwordHint.className = 'field-hint ok';
+        passwordLengthHint.textContent = 'Password exceeds maximum supported length.';
+        passwordLengthHint.className = 'field-hint error';
+      } else if (pwdOk) {
+        passwordLengthHint.textContent = `Password length OK (${pwd.length} characters) ✓`;
+        passwordLengthHint.className = 'field-hint ok';
       } else {
-        passwordHint.textContent = 'Minimum 6 characters · Use this email & password to Sign In inside FlowAnalyzer Pro.';
-        passwordHint.className = 'field-hint';
+        passwordLengthHint.textContent = 'Minimum 6 characters · Use this email & password to Sign In inside FlowAnalyzer Pro.';
+        passwordLengthHint.className = 'field-hint';
+      }
+    }
+
+    if (passwordInput && confirmInput && passwordMatchHint) {
+      const pwd = passwordInput.value;
+      const conf = confirmInput.value;
+      const hasTypedConfirm = conf.length > 0;
+      const shouldCheckConfirm = hasTypedConfirm || confirmTouched || confirmBlurred || submitAttempted;
+
+      if (!shouldCheckConfirm) {
+        confirmInput.classList.remove('is-invalid', 'is-valid');
+        passwordMatchHint.textContent = '';
+        passwordMatchHint.className = 'field-hint';
+      } else if (conf.length === 0) {
+        confirmInput.classList.add('is-invalid');
+        confirmInput.classList.remove('is-valid');
+        passwordMatchHint.textContent = 'Re-enter your password to confirm.';
+        passwordMatchHint.className = 'field-hint error';
+      } else if (pwd !== conf) {
+        confirmInput.classList.add('is-invalid');
+        confirmInput.classList.remove('is-valid');
+        passwordMatchHint.textContent = 'Passwords do not match.';
+        passwordMatchHint.className = 'field-hint error';
+      } else if (pwd.length < MIN_PASSWORD_LENGTH) {
+        confirmInput.classList.add('is-invalid');
+        confirmInput.classList.remove('is-valid');
+        passwordMatchHint.textContent = `Passwords match, but must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+        passwordMatchHint.className = 'field-hint error';
+      } else {
+        confirmInput.classList.remove('is-invalid');
+        confirmInput.classList.add('is-valid');
+        passwordMatchHint.textContent = 'Passwords match ✓';
+        passwordMatchHint.className = 'field-hint ok';
       }
     }
   }
@@ -155,6 +212,9 @@
       submitBtn.textContent = 'Creating Account & Activating License…';
     } else if (valid && turnstileToken.length > 0) {
       submitBtn.textContent = 'Create Account & Unlock DMG';
+    } else if (!valid && (passwordTouched || confirmTouched) && passwordInput && confirmInput &&
+               confirmInput.value.length > 0 && passwordInput.value !== confirmInput.value) {
+      submitBtn.textContent = 'Passwords Must Match to Continue';
     } else {
       submitBtn.textContent = 'Complete Form & CAPTCHA to Create Account';
     }
@@ -173,6 +233,34 @@
     downloadLink.classList.remove('is-disabled');
     downloadLink.setAttribute('aria-disabled', 'false');
     downloadLink.removeAttribute('tabindex');
+  }
+
+  async function promptBrowserToSaveCredentials(email, fullName, rawPassword) {
+    // 1. Chromium browsers (Chrome, Edge, Brave, Arc): explicit Credential Management API store
+    if (window.PasswordCredential && navigator.credentials && typeof navigator.credentials.store === 'function') {
+      try {
+        const cred = new window.PasswordCredential({
+          id: email,
+          name: fullName,
+          password: rawPassword
+        });
+        await navigator.credentials.store(cred);
+      } catch {
+        // Ignore if disabled by private browsing or custom browser policy
+      }
+    }
+
+    // 2. Safari / Apple Passwords & Firefox SPA heuristics:
+    //    Keep username & type="password" input values intact on the submitted <form>,
+    //    hide the <form>, and push a History state transition so the browser recognizes
+    //    the AJAX registration completed successfully and offers to save the password.
+    if (emailInput) emailInput.value = email;
+    if (form) form.hidden = true;
+    try {
+      window.history.pushState({ fapAccountReady: true }, '', '#register');
+    } catch {
+      // Ignore History API errors in restricted webviews
+    }
   }
 
   // Cloudflare Turnstile global callbacks
@@ -247,6 +335,14 @@
     }
   }
 
+  // Wire Show / Hide password toggle buttons
+  document.querySelectorAll('.password-toggle-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const currentlyPressed = btn.getAttribute('aria-pressed') === 'true';
+      setPasswordVisibility(btn, !currentlyPressed);
+    });
+  });
+
   if (form) {
     emailInput?.addEventListener('blur', () => {
       if (emailInput.value.length > 0) emailTouched = true;
@@ -258,8 +354,21 @@
       updateGateState();
     });
 
+    passwordInput?.addEventListener('blur', () => {
+      if (passwordInput.value.length > 0) passwordTouched = true;
+      updateGateState();
+    });
+
     confirmInput?.addEventListener('input', () => {
       confirmTouched = true;
+      updateGateState();
+    });
+
+    confirmInput?.addEventListener('blur', () => {
+      if (confirmInput.value.length > 0 || passwordTouched) {
+        confirmTouched = true;
+        confirmBlurred = true;
+      }
       updateGateState();
     });
 
@@ -287,17 +396,23 @@
         return;
       }
 
+      // Ensure password inputs are type="password" at submission time so Safari/Firefox password managers track them
+      resetAllPasswordVisibilityToMasked();
+
+      const fullName = nameInput.value.trim();
+      const normalizedEmail = emailInput.value.trim().toLowerCase();
+      const rawPassword = passwordInput.value;
+
       isSubmitting = true;
       updateGateState();
       setStatus('Creating your FlowAnalyzer Pro account & activating your 1-year license…');
 
-      const normalizedEmail = emailInput.value.trim().toLowerCase();
       const payload = {
-        fullName: nameInput.value.trim(),
+        fullName,
         email: normalizedEmail,
         organization: orgInput.value.trim(),
         role: roleInput.value.trim(),
-        password: passwordInput.value,
+        password: rawPassword,
         acceptedTerms: termsInput.checked,
         turnstileToken
       };
@@ -314,31 +429,26 @@
           throw new Error(result.error || 'Account creation failed. Please check your entries and retry.');
         }
 
-        // Clear plaintext passwords from the DOM immediately on success
-        passwordInput.value = '';
-        confirmInput.value = '';
-        passwordTouched = false;
-        confirmTouched = false;
-        submitAttempted = false;
         isSubmitting = false;
         isRegistered = true;
 
-        [nameInput, emailInput, orgInput, roleInput, passwordInput, confirmInput, termsInput].forEach((el) => {
-          if (el) el.disabled = true;
-        });
-
         unlockDownload(result.downloadUrl || resolvedDmgUrl);
-        submitBtn.disabled = true;
-        submitBtn.title = 'Account and 1-year license are active';
-        submitBtn.textContent = result.existingAccount
-          ? 'Account Ready ✓'
-          : 'Account & 1-Year License Active ✓';
 
-        setStatus(
-          result.message ||
-          `Account & 1-year license active for ${normalizedEmail}! Click "Download FlowAnalyzer Pro (.dmg)" above, then open the app and choose Sign In.`,
-          'success'
-        );
+        if (accountReadyCard) {
+          if (accountReadyTitle) {
+            accountReadyTitle.textContent = result.existingAccount
+              ? 'Account & 1-Year License Ready ✓'
+              : 'Account & 1-Year License Active ✓';
+          }
+          if (accountReadyDetail) {
+            accountReadyDetail.textContent = result.message ||
+              `Active for ${normalizedEmail}. Download FlowAnalyzer Pro (.dmg) below, then open the app and choose Sign In.`;
+          }
+          accountReadyCard.hidden = false;
+        }
+
+        setStatus('');
+        await promptBrowserToSaveCredentials(normalizedEmail, fullName, rawPassword);
       } catch (err) {
         isSubmitting = false;
         if (window.turnstile) window.turnstile.reset();
