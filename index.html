@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Load main.js before Turnstile with defer (no async) so callbacks exist before Cloudflare runs -->
-  <script src="assets/main.js" defer></script>
+  <script src="assets/main.js?v=0.8.10-3" defer></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
 
   <style>
@@ -516,6 +516,10 @@
       outline: none;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     .field-hint {
       font-size: 0.7rem;
       color: var(--ink-muted);
@@ -523,14 +527,18 @@
       line-height: 1.35;
     }
 
+    .field-hint:empty {
+      display: none;
+    }
+
     .field-hint.error {
       color: var(--danger);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .field-hint.ok {
       color: var(--terrace-emerald);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .form-input.is-invalid, .form-select.is-invalid {
@@ -538,14 +546,60 @@
       background: #fffafa;
     }
 
-    .form-row-two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .form-input.is-valid {
+      border-color: rgba(19, 138, 82, 0.45);
     }
 
-    @media (max-width: 520px) {
-      .form-row-two { grid-template-columns: 1fr; }
+    .password-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input.has-toggle {
+      padding-right: 40px;
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .password-toggle-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(14, 30, 46, 0.06);
+    }
+
+    .account-ready-card {
+      background: var(--ok-bg);
+      border: 1px solid rgba(19, 138, 82, 0.28);
+      border-radius: 11px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    .account-ready-card strong {
+      color: var(--terrace-emerald);
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
     }
 
     .terms-box {
@@ -1374,7 +1428,7 @@
           </div>
           <p class="trust-microcopy">Creates your FlowAnalyzer Pro login &amp; active 1-year license · Local FCS processing</p>
 
-          <form id="registration-form" data-endpoint="https://script.google.com/macros/s/AKfycbxJSckRBfjoVlEFSQCNeOWaR8NJbWLX-l01IZSvzIOT-FDzaPRPATKwc2Eho1iIgLd2/exec" novalidate>
+          <form id="account-registration-form" method="post" action="#register" data-endpoint="https://script.google.com/macros/s/AKfycbxJSckRBfjoVlEFSQCNeOWaR8NJbWLX-l01IZSvzIOT-FDzaPRPATKwc2Eho1iIgLd2/exec" novalidate>
             <div class="form-group">
               <label class="form-label" for="reg-name">Full Name <span class="req">*</span></label>
               <input class="form-input" type="text" id="reg-name" name="fullName" required maxlength="120" autocomplete="name" placeholder="Dr. Maya Lin" />
@@ -1382,7 +1436,7 @@
 
             <div class="form-group">
               <label class="form-label" for="reg-email">Institutional or Work Email <span class="req">*</span></label>
-              <input class="form-input" type="email" id="reg-email" name="email" required maxlength="254" autocomplete="email" placeholder="mlin@institute.org" />
+              <input class="form-input" type="email" id="reg-email" name="email" inputmode="email" required maxlength="254" autocomplete="username" placeholder="mlin@institute.org" />
               <p id="email-hint" class="field-hint">This email will be your FlowAnalyzer Pro sign-in ID.</p>
             </div>
 
@@ -1407,17 +1461,21 @@
             </div>
 
             <div class="form-group">
-              <div class="form-row-two">
-                <div>
-                  <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
-                  <input class="form-input" type="password" id="reg-password" name="password" required minlength="6" maxlength="4096" autocomplete="new-password" placeholder="6+ characters" />
-                </div>
-                <div>
-                  <label class="form-label" for="reg-password-confirm">Confirm Password <span class="req">*</span></label>
-                  <input class="form-input" type="password" id="reg-password-confirm" name="confirmPassword" required minlength="6" maxlength="4096" autocomplete="new-password" placeholder="Re-enter password" />
-                </div>
+              <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
+              <div class="password-input-wrap">
+                <input class="form-input has-toggle" type="password" id="reg-password" name="password" required minlength="6" maxlength="4096" autocomplete="new-password" placeholder="At least 6 characters" />
+                <button type="button" class="password-toggle-btn" id="toggle-reg-password" data-target="reg-password" aria-label="Show password" aria-pressed="false" title="Show password"><svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
               </div>
-              <p id="password-hint" class="field-hint">Minimum 6 characters · Use this email &amp; password to Sign In inside FlowAnalyzer Pro.</p>
+              <p id="password-length-hint" class="field-hint" aria-live="polite">Minimum 6 characters · Use this email &amp; password to Sign In inside FlowAnalyzer Pro.</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-password-confirm">Confirm Password <span class="req">*</span></label>
+              <div class="password-input-wrap">
+                <input class="form-input has-toggle" type="password" id="reg-password-confirm" name="confirmPassword" required minlength="6" maxlength="4096" autocomplete="new-password" placeholder="Re-enter password" />
+                <button type="button" class="password-toggle-btn" id="toggle-reg-password-confirm" data-target="reg-password-confirm" aria-label="Show confirm password" aria-pressed="false" title="Show confirm password"><svg class="icon-eye" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="icon-eye-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+              </div>
+              <p id="password-match-hint" class="field-hint" aria-live="polite"></p>
             </div>
 
             <div class="form-group">
@@ -1448,19 +1506,26 @@
                    data-error-callback="onTurnstileError"></div>
             </div>
 
-            <div class="gate-actions">
-              <button type="submit" id="submit-reg-btn" class="btn btn-primary" disabled>
+            <div class="gate-actions" style="margin-bottom: 8px;">
+              <button type="submit" id="create-account-btn" class="btn btn-primary" disabled>
                 Complete Form &amp; CAPTCHA to Create Account
               </button>
-
-              <a href="#" id="dmg-download-link" class="btn btn-success is-disabled" aria-disabled="true" tabindex="-1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download FlowAnalyzer Pro (.dmg)</span>
-              </a>
-
-              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </div>
           </form>
+
+          <div id="account-ready-card" class="account-ready-card" hidden>
+            <strong id="account-ready-title">Account &amp; 1-Year License Active ✓</strong>
+            <span id="account-ready-detail">Your FlowAnalyzer Pro login is ready. Download the installer below, then open the app and choose Sign In.</span>
+          </div>
+
+          <div class="gate-actions">
+            <a href="#" id="dmg-download-link" class="btn btn-success is-disabled" aria-disabled="true" tabindex="-1">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download FlowAnalyzer Pro (.dmg)</span>
+            </a>
+
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </section>
