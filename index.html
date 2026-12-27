@@ -523,6 +523,31 @@
       line-height: 1.35;
     }
 
+    .field-hint.error {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .field-hint.ok {
+      color: var(--terrace-emerald);
+      font-weight: 500;
+    }
+
+    .form-input.is-invalid, .form-select.is-invalid {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .form-row-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row-two { grid-template-columns: 1fr; }
+    }
+
     .terms-box {
       background: #f4f8f9;
       border: 1px solid rgba(14, 30, 46, 0.12);
@@ -1341,13 +1366,13 @@
           </div>
         </div>
 
-        <!-- Column 3: Focal Registration & Gated DMG Card -->
+        <!-- Column 3: Unified Self-Serve Account Creation & Gated DMG Card -->
         <div class="register-card" id="register">
           <div class="register-card-header">
-            <h2>Register &amp; Unlock DMG</h2>
-            <span class="free-pill">$0 · Free License</span>
+            <h2>Create Account &amp; Unlock DMG</h2>
+            <span class="free-pill">$0 · Instant 1-Yr License</span>
           </div>
-          <p class="trust-microcopy">Free for academic &amp; industry scientists · Optional $15 donation · Local FCS processing</p>
+          <p class="trust-microcopy">Creates your FlowAnalyzer Pro login &amp; active 1-year license · Local FCS processing</p>
 
           <form id="registration-form" data-endpoint="https://script.google.com/macros/s/AKfycbxJSckRBfjoVlEFSQCNeOWaR8NJbWLX-l01IZSvzIOT-FDzaPRPATKwc2Eho1iIgLd2/exec" novalidate>
             <div class="form-group">
@@ -1358,13 +1383,12 @@
             <div class="form-group">
               <label class="form-label" for="reg-email">Institutional or Work Email <span class="req">*</span></label>
               <input class="form-input" type="email" id="reg-email" name="email" required maxlength="254" autocomplete="email" placeholder="mlin@institute.org" />
-              <p class="field-hint">Use the exact same email spelling and casing when creating your in-app account.</p>
+              <p id="email-hint" class="field-hint">This email will be your FlowAnalyzer Pro sign-in ID.</p>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="reg-org">Organization / Lab <span class="req">*</span></label>
               <input class="form-input" type="text" id="reg-org" name="organization" required maxlength="160" autocomplete="organization" placeholder="UCSF — Dept. of Immunology" />
-              <p class="field-hint">Exact case-sensitive match required when creating your in-app account.</p>
             </div>
 
             <div class="form-group">
@@ -1383,10 +1407,24 @@
             </div>
 
             <div class="form-group">
+              <div class="form-row-two">
+                <div>
+                  <label class="form-label" for="reg-password">Password <span class="req">*</span></label>
+                  <input class="form-input" type="password" id="reg-password" name="password" required minlength="6" maxlength="4096" autocomplete="new-password" placeholder="6+ characters" />
+                </div>
+                <div>
+                  <label class="form-label" for="reg-password-confirm">Confirm Password <span class="req">*</span></label>
+                  <input class="form-input" type="password" id="reg-password-confirm" name="confirmPassword" required minlength="6" maxlength="4096" autocomplete="new-password" placeholder="Re-enter password" />
+                </div>
+              </div>
+              <p id="password-hint" class="field-hint">Minimum 6 characters · Use this email &amp; password to Sign In inside FlowAnalyzer Pro.</p>
+            </div>
+
+            <div class="form-group">
               <span class="form-label">License &amp; RUO Terms <span class="req">*</span></span>
               <div class="terms-box" tabindex="0" aria-label="FlowAnalyzer Pro License Terms">
                 <h4>1. Revocable 1-Year License</h4>
-                <p>HydroFlight Labs LLC grants approved registrants across the scientific community and industry a non-exclusive, non-transferable, revocable one-year license to use FlowAnalyzer Pro for scientific research, R&amp;D, and educational analysis. Licenses bind to your approved email and exact case-sensitive organization and may be renewed annually.</p>
+                <p>HydroFlight Labs LLC grants registrants across the scientific community and industry a non-exclusive, non-transferable, revocable one-year license to use FlowAnalyzer Pro for scientific research, R&amp;D, and educational analysis. Licenses bind to your registered account, organization, and first activated Mac (device transfers available on request) and may be renewed annually.</p>
                 <h4>2. Research Use Only (Not for Clinical Diagnostics)</h4>
                 <p>FlowAnalyzer Pro is supplied strictly for <strong>Research Use Only (RUO)</strong> and is not cleared or approved for clinical, diagnostic (IVD), or patient-management use.</p>
                 <h4>3. Acceptable Use &amp; Revocation</h4>
@@ -1412,7 +1450,7 @@
 
             <div class="gate-actions">
               <button type="submit" id="submit-reg-btn" class="btn btn-primary" disabled>
-                Complete Form &amp; CAPTCHA to Unlock DMG
+                Complete Form &amp; CAPTCHA to Create Account
               </button>
 
               <a href="#" id="dmg-download-link" class="btn btn-success is-disabled" aria-disabled="true" tabindex="-1">
@@ -1505,18 +1543,18 @@
         <div class="protocol-strip" aria-label="Three-step installation and activation guide">
           <div class="protocol-step">
             <span>Step 01</span>
-            <strong>Register &amp; Download DMG</strong>
-            Submit the registration form above to unlock the installer for Mac M1+ chips (macOS 26.5+; 8 GB RAM min, 16 GB+ recommended).
+            <strong>Create Account &amp; Download DMG</strong>
+            Submit the form above to activate your 1-year FlowAnalyzer Pro license immediately and unlock the installer for Mac M1+ chips (macOS <span id="install-minimum-macos">26.5</span>+; 8 GB RAM min, 16 GB+ recommended).
           </div>
           <div class="protocol-step">
             <span>Step 02</span>
-            <strong>Drag to Applications &amp; Sign Up</strong>
-            Move FlowAnalyzer Pro into <code>Applications</code> and choose <strong>Create Account</strong> using the exact case-sensitive Email and Organization entered above.
+            <strong>Move to Applications &amp; Open</strong>
+            Drag FlowAnalyzer Pro into <code>Applications</code> (on first launch, approve the one-time macOS <code>Privacy &amp; Security &rarr; Open Anyway</code> step emailed to you).
           </div>
           <div class="protocol-step">
             <span>Step 03</span>
-            <strong>Approval &amp; Yearly Access</strong>
-            Once HydroFlight Labs activates your 1-year license record, click <strong>Check Subscription</strong> in-app to unlock analysis.
+            <strong>Sign In &amp; Start Analyzing</strong>
+            Open FlowAnalyzer Pro and choose <strong>Sign In</strong> with the email and password you created above—no second registration form or manual approval wait.
           </div>
         </div>
       </div>
